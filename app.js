@@ -174,23 +174,23 @@
     const hoverMedia = product.photoHover
       ? `<img src="${escapeHtml(product.photoHover)}" alt="${escapeHtml(product.name)} detail" style="width:100%;height:100%;object-fit:cover;" />`
       : hasRealSinglePhoto
-      ? ''
-      : `<div class="photo-placeholder photo-placeholder--hover">
+        ? ''
+        : `<div class="photo-placeholder photo-placeholder--hover">
            <div class="placeholder-label">Foto Detail / Belakang<br/>(Saat Hover)</div>
          </div>`;
 
     const swatchesHtml = hasColors
       ? `<div class="product-swatches">
            ${product.colors
-             .map(
-               (c) => `<button type="button"
+        .map(
+          (c) => `<button type="button"
                  class="swatch-dot ${selectedColor === c.name ? 'selected' : ''}"
                  style="background-color:${c.hex}"
                  title="${escapeHtml(c.name)}"
                  data-swatch-prod="${product.id}"
                  data-swatch-name="${escapeHtml(c.name)}"></button>`
-             )
-             .join('')}
+        )
+        .join('')}
            <span style="font-size:11px;color:var(--text-muted);margin-left:4px;">${escapeHtml(selectedColor)}</span>
          </div>`
       : '';
@@ -356,13 +356,12 @@
           return `
             <div class="cart-row">
               <div class="cart-thumb">
-                ${
-                  p.photoFront
-                    ? `<img src="${escapeHtml(p.photoFront)}" alt="${escapeHtml(p.name)}" style="width:100%;height:100%;object-fit:cover;" />`
-                    : `<div class="photo-placeholder ${getPlaceholderVariant(p)}" style="padding:4px">
+                ${p.photoFront
+              ? `<img src="${escapeHtml(p.photoFront)}" alt="${escapeHtml(p.name)}" style="width:100%;height:100%;object-fit:cover;" />`
+              : `<div class="photo-placeholder ${getPlaceholderVariant(p)}" style="padding:4px">
                          <div class="placeholder-label" style="font-size:9px">#${escapeHtml(p.sku)}</div>
                        </div>`
-                }
+            }
               </div>
               <div style="flex:1">
                 <div style="font-weight:700;font-size:14px">${escapeHtml(p.name)}</div>
@@ -510,10 +509,10 @@
       pills.length > 1
         ? `<div class="filter-bar">
              ${pills
-               .map(
-                 (pill) => `<button type="button" class="filter-pill ${pill === subFilter ? 'active' : ''}" data-subfilter="${pill}">${pill}</button>`
-               )
-               .join('')}
+          .map(
+            (pill) => `<button type="button" class="filter-pill ${pill === subFilter ? 'active' : ''}" data-subfilter="${pill}">${pill}</button>`
+          )
+          .join('')}
            </div>`
         : '';
 
@@ -551,7 +550,7 @@
             <strong>Shop.at.akara</strong> menghadirkan pilihan kemeja katun, knitwear, dan outer bergaya modern yang nyaman dipakai sehari-hari dengan detail ukuran dan warna yang jelas.
           </p>
           <p style="color:var(--text-muted);margin-bottom:24px;font-size:15px;">
-            Anda dapat berbelanja satuan langsung melalui website atau mengunjungi toko kami di Super Bazaar Busana Candrabaga.
+            Anda dapat berbelanja satuan langsung melalui website.
           </p>
           <button type="button" class="hero-btn" style="opacity:1;transform:none;background:var(--pink-primary);color:var(--bg-cream-alt);" id="aboutPartnerBtn">
             CHAT ADMIN SHOP.AT.AKARA
@@ -569,7 +568,7 @@
       <h1 class="section-heading">FASHION <strong>ARTICLES</strong></h1>
       <div class="articles-grid">
         ${ARTICLES.map(
-          (art) => `
+      (art) => `
             <article class="article-card">
               <div class="article-img">
                 <img src="${escapeHtml(art.photo)}" alt="${escapeHtml(art.title)}" style="width:100%;height:100%;object-fit:cover;" />
@@ -581,7 +580,7 @@
               </div>
             </article>
           `
-        ).join('')}
+    ).join('')}
       </div>
     `;
   }

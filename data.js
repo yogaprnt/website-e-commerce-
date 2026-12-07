@@ -6,7 +6,7 @@ const BRAND_CONFIG = {
   brandName: 'Shop.at.akara',
   whatsappNumber: '6285714655224', // Format internasional tanpa "+" (+62 857-1465-5224)
   email: 'hello@shopatakara.com',
-  mapsUrl: 'https://maps.app.goo.gl/f9NX58KeCgY4eb767'
+  mapsUrl: 'https://maps.app.goo.gl/wAJU3Rh9uc3EnYqD6'
 };
 
 const PRODUCTS = [
@@ -233,67 +233,6 @@ const PRODUCTS = [
     ],
     photoFront: 'assets/products/boys-cotton-short-pants.png',
     photoHover: null
-  },
-  {
-    id: 'prod-205',
-    sku: 'AKR-04B',
-    name: 'Aluna Cardigan Knit (Bundle Look)',
-    category: 'women',
-    subCategory: 'Outers',
-    section: 'trousers',
-    price: 172000,
-    badgeLabel: 'Best Seller',
-    sizeLabel: 'LD 100–140 • P 58',
-    material: 'Embellished Knit',
-    soldOut: false,
-    colors: [
-      { name: 'Pink', hex: '#D8978A' },
-      { name: 'Blue', hex: '#98ACC5' },
-      { name: 'BW', hex: '#F3EEE0' },
-      { name: 'Dark Grey', hex: '#292B30' }
-    ],
-    photoFront: 'assets/products/sequin-knit-cardigan.jpg',
-    photoHover: 'assets/products/polka-dot-cardigan.jpg'
-  },
-  {
-    id: 'prod-206',
-    sku: 'AKR-05B',
-    name: 'Hyve Polka Peplum Knit (Edition)',
-    category: 'women',
-    subCategory: 'Outers',
-    section: 'trousers',
-    price: 168000,
-    badgeLabel: 'Ready Stock',
-    sizeLabel: 'LD 86–120 • P 57',
-    material: 'Soft Knit',
-    soldOut: false,
-    colors: [
-      { name: 'Gray Black', hex: '#888B91' },
-      { name: 'Espresso Blue', hex: '#543834' },
-      { name: 'Black Cream', hex: '#171719' }
-    ],
-    photoFront: 'assets/products/polka-dot-cardigan.jpg',
-    photoHover: 'assets/products/sequin-knit-cardigan.jpg'
-  },
-  {
-    id: 'prod-207',
-    sku: 'AKR-01B',
-    name: 'Cesya Stripe Embroidery (Lookbook)',
-    category: 'women',
-    subCategory: 'Tops',
-    section: 'trousers',
-    price: 179000,
-    badgeLabel: 'New Arrival',
-    sizeLabel: 'LD 124 • P 74',
-    material: 'Cotton Embroidery',
-    soldOut: false,
-    colors: [
-      { name: 'White Khaki', hex: '#DFCEAF' },
-      { name: 'White Black', hex: '#2B2B2B' },
-      { name: 'White Blue', hex: '#385A8C' }
-    ],
-    photoFront: 'assets/products/botanical-stripe-shirt.jpg',
-    photoHover: 'assets/products/classic-stripe-shirt.jpg'
   }
 ];
 
@@ -301,7 +240,7 @@ const STORES = [
   {
     name: 'SHOP.AT.AKARA — MAIN STORE',
     address: 'Shop.at.akara (Klik Visit / Get Directions untuk buka Google Maps)',
-    mapsUrl: 'https://maps.app.goo.gl/f9NX58KeCgY4eb767'
+    mapsUrl: 'https://maps.app.goo.gl/wAJU3Rh9uc3EnYqD6'
   },
   {
     name: 'ONLINE ORDER & WHATSAPP',
