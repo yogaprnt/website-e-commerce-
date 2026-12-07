@@ -4,9 +4,9 @@
 // ============================================================================
 
 const BRAND_CONFIG = {
-  brandName: 'YOUR BRAND NAME',
+  brandName: 'MonSkuyy Clothing Co.',
   whatsappNumber: '6285714655224', // Format internasional tanpa "+" (+62 857-1465-5224)
-  email: 'hello@brandanda.com'
+  email: 'hello@monskuyy.com'
 };
 
 const PRODUCTS = [
