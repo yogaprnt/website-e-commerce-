@@ -467,7 +467,7 @@
       filtered = PRODUCTS.filter((p) => p.category === 'women');
       title = 'WOMEN';
       accent = 'COLLECTION';
-      pills = ['All', 'Tops', 'Pants', 'Outers', 'Dresses', 'Skirts', 'Activewear', 'Sets', 'Denim'];
+      pills = ['All', 'Tops', 'Outers'];
     } else if (view === 'men') {
       filtered = PRODUCTS.filter((p) => p.category === 'men');
       title = 'MEN';
@@ -531,10 +531,7 @@
       <h1 class="section-heading">ABOUT <strong>OUR BRAND</strong></h1>
       <div class="about-grid">
         <div style="aspect-ratio:4/5;border-radius:var(--radius-md);overflow:hidden;">
-          <div class="photo-placeholder">
-            <div class="placeholder-label">Foto Profil Brand / Gudang / Tim (4:5)</div>
-            <div class="placeholder-sub">Siap diisi foto brand Anda nanti</div>
-          </div>
+          <img src="assets/products/classic-stripe-shirt.jpg" alt="MonSkuyy Clothing Co. Collection" style="width:100%;height:100%;object-fit:cover;" />
         </div>
         <div>
           <h2 style="font-family:var(--font-serif);font-size:34px;color:var(--pink-primary);margin-bottom:16px;">
@@ -565,9 +562,7 @@
           (art) => `
             <article class="article-card">
               <div class="article-img">
-                <div class="photo-placeholder">
-                  <div class="placeholder-label">Foto Artikel 16:10</div>
-                </div>
+                <img src="${escapeHtml(art.photo)}" alt="${escapeHtml(art.title)}" style="width:100%;height:100%;object-fit:cover;" />
               </div>
               <div class="article-body">
                 <span class="article-tag">${escapeHtml(art.tag)}</span>

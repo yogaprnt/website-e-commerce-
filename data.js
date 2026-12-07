@@ -89,20 +89,19 @@ const PRODUCTS = [
   {
     id: 'prod-106',
     sku: '81242',
-    name: 'Cotton Lace Kids Cardigan',
+    name: 'Pastel Cable Knit Kids Cardigan',
     category: 'kids',
     subCategory: 'Girls',
     section: 'tops',
     unitType: 'Warna',
-    pcsPerUnit: 3,
+    pcsPerUnit: 2,
     sizeLabel: 'Mix Size (S-M-L)',
     soldOut: false,
     colors: [
-      { name: 'Cream', hex: '#F3E2BE' },
-      { name: 'Dusty Pink', hex: '#DA5890' },
-      { name: 'White', hex: '#FFFFFF' }
+      { name: 'Sage Grey', hex: '#9DA39D' },
+      { name: 'Dusty Rose', hex: '#C7A9A7' }
     ],
-    photoFront: null,
+    photoFront: 'assets/products/kids-knit-cardigan.png',
     photoHover: null
   },
   {
@@ -117,75 +116,41 @@ const PRODUCTS = [
     sizeLabel: 'All size',
     soldOut: false,
     colors: [],
-    photoFront: null,
+    photoFront: 'assets/products/leather-collar-work-jacket.png',
     photoHover: null
   },
   {
     id: 'prod-108',
     sku: '54011',
-    name: 'Men UV Hoodie Jacket',
+    name: 'Men UV Zip Hoodie Jacket',
     category: 'men',
     subCategory: 'Tops',
     section: 'tops',
     unitType: 'Seri',
-    pcsPerUnit: 3,
+    pcsPerUnit: 2,
     sizeLabel: 'All-Size',
     soldOut: false,
     colors: [],
-    photoFront: null,
+    photoFront: 'assets/products/men-uv-hoodie-jacket.png',
     photoHover: null
   },
   {
     id: 'prod-109',
     sku: '52084',
-    name: 'Washed Cotton Long Sleeve Shirt',
+    name: 'Washed Cotton Long Sleeve Tee',
     category: 'men',
     subCategory: 'Tops',
     section: 'tops',
     unitType: 'Seri',
-    pcsPerUnit: 4,
+    pcsPerUnit: 3,
     sizeLabel: 'Mix Size (M-XL)',
     soldOut: false,
     colors: [],
-    photoFront: null,
+    photoFront: 'assets/products/men-long-sleeve-cotton.png',
     photoHover: null
   },
 
-  // --- MUST HAVE TROUSERS ---
-  {
-    id: 'prod-201',
-    sku: '23011',
-    name: 'Stripe Barrel Denim Pants',
-    category: 'women',
-    subCategory: 'Pants',
-    section: 'trousers',
-    unitType: 'Seri',
-    pcsPerUnit: 4,
-    sizeLabel: 'Mix Size (S-XL)',
-    soldOut: false,
-    colors: [],
-    photoFront: null,
-    photoHover: null
-  },
-  {
-    id: 'prod-202',
-    sku: '23045',
-    name: 'Wide Leg Pleated Culottes',
-    category: 'women',
-    subCategory: 'Pants',
-    section: 'trousers',
-    unitType: 'Warna',
-    pcsPerUnit: 4,
-    sizeLabel: 'All size',
-    soldOut: false,
-    colors: [
-      { name: 'Black', hex: '#141414' },
-      { name: 'Sand', hex: '#EBE1D1' },
-      { name: 'Espresso', hex: '#4F2E22' }
-    ],
-    photoFront: null,
-    photoHover: null
-  },
+  // --- MUST HAVE BOTTOMS & OUTERS ---
   {
     id: 'prod-203',
     sku: '53049 F',
@@ -194,11 +159,11 @@ const PRODUCTS = [
     subCategory: 'Pants',
     section: 'trousers',
     unitType: 'Seri',
-    pcsPerUnit: 4,
+    pcsPerUnit: 3,
     sizeLabel: 'Mix Size (29-32)',
     soldOut: false,
     colors: [],
-    photoFront: null,
+    photoFront: 'assets/products/men-barrel-denim-pants.png',
     photoHover: null
   },
   {
@@ -213,123 +178,85 @@ const PRODUCTS = [
     sizeLabel: 'Mix Size (110-150)',
     soldOut: false,
     colors: [],
-    photoFront: null,
+    photoFront: 'assets/products/boys-cotton-short-pants.png',
     photoHover: null
   },
   {
     id: 'prod-205',
-    sku: '92049',
-    name: 'Cotton Lace Midi Skirt',
-    category: 'women',
-    subCategory: 'Skirts',
+    sku: '52097 B',
+    name: 'Boxy Work Jacket & Barrel Look',
+    category: 'men',
+    subCategory: 'Tops',
     section: 'trousers',
-    unitType: 'Warna',
-    pcsPerUnit: 5,
+    unitType: 'Seri',
+    pcsPerUnit: 3,
     sizeLabel: 'All size',
     soldOut: false,
-    colors: [
-      { name: 'Ivory', hex: '#F9F7F0' },
-      { name: 'Blush', hex: '#F6D5E3' }
-    ],
-    photoFront: null,
-    photoHover: null
+    colors: [],
+    photoFront: 'assets/products/leather-collar-work-jacket.png',
+    photoHover: 'assets/products/men-barrel-denim-pants.png'
   },
   {
     id: 'prod-206',
-    sku: '24018',
-    name: 'A-Line Linen Maxi Dress',
+    sku: '17164 S',
+    name: 'Embellished Knit Cardigan Series',
     category: 'women',
-    subCategory: 'Dresses',
+    subCategory: 'Outers',
     section: 'trousers',
     unitType: 'Seri',
     pcsPerUnit: 4,
     sizeLabel: 'All size',
     soldOut: false,
     colors: [],
-    photoFront: null,
-    photoHover: null
+    photoFront: 'assets/products/sequin-knit-cardigan.jpg',
+    photoHover: 'assets/products/polka-dot-cardigan.jpg'
   },
   {
     id: 'prod-207',
-    sku: '25009',
-    name: 'Ribbed Activewear Set',
+    sku: '15057 S',
+    name: 'Striped Poplin & Applique Bundle',
     category: 'women',
-    subCategory: 'Activewear',
-    section: 'trousers',
-    unitType: 'Seri',
-    pcsPerUnit: 3,
-    sizeLabel: 'Mix Size (S-L)',
-    soldOut: false,
-    colors: [],
-    photoFront: null,
-    photoHover: null
-  },
-  {
-    id: 'prod-208',
-    sku: '26014',
-    name: 'Tailored Vest & Pants Set',
-    category: 'women',
-    subCategory: 'Sets',
+    subCategory: 'Tops',
     section: 'trousers',
     unitType: 'Seri',
     pcsPerUnit: 3,
     sizeLabel: 'All size',
     soldOut: false,
     colors: [],
-    photoFront: null,
-    photoHover: null
-  },
-  {
-    id: 'prod-209',
-    sku: '27022',
-    name: 'High-Waist Raw Hem Denim',
-    category: 'women',
-    subCategory: 'Denim',
-    section: 'trousers',
-    unitType: 'Seri',
-    pcsPerUnit: 4,
-    sizeLabel: 'Mix Size (27-30)',
-    soldOut: false,
-    colors: [],
-    photoFront: null,
-    photoHover: null
+    photoFront: 'assets/products/botanical-stripe-shirt.jpg',
+    photoHover: 'assets/products/classic-stripe-shirt.jpg'
   }
 ];
 
 const STORES = [
   {
-    name: 'FLAGSHIP FULL COLLECTION',
+    name: 'MONSKUYY FLAGSHIP COLLECTION',
     address: 'Alamat Toko Utama Anda — Blok / Lantai / Nomor Toko (Placeholder)',
     mapsUrl: '#storesSection'
   },
   {
-    name: 'BRANCH SKIRT & DRESSES',
+    name: 'MONSKUYY WOMEN & KNITWEAR',
     address: 'Alamat Cabang 2 — Pusat Grosir / Mall (Placeholder)',
     mapsUrl: '#storesSection'
   },
   {
-    name: 'BRANCH DENIM',
+    name: 'MONSKUYY DENIM & PANTS',
     address: 'Alamat Cabang 3 — Lantai / Blok (Placeholder)',
     mapsUrl: '#storesSection'
   },
   {
-    name: 'BRANCH PANTS & TROUSERS',
+    name: 'MONSKUYY OUTERWEAR',
     address: 'Alamat Cabang 4 — Lantai / Blok (Placeholder)',
     mapsUrl: '#storesSection'
   },
   {
-    name: 'BRANCH COLLECTION',
-    address: 'Alamat Cabang 5 — Lantai / Blok (Placeholder)',
+    name: 'MONSKUYY MEN',
+    address: 'Alamat Cabang 5 — Koleksi Pria (Placeholder)',
     mapsUrl: '#storesSection'
   },
   {
-    name: 'BRANCH MEN',
-    address: 'Alamat Cabang 6 — Koleksi Pria (Placeholder)',
-    mapsUrl: '#storesSection'
-  },
-  {
-    name: 'BRANCH KIDS',
-    address: 'Alamat Cabang 7 — Koleksi Anak (Placeholder)',
+    name: 'MONSKUYY KIDS',
+    address: 'Alamat Cabang 6 — Koleksi Anak (Placeholder)',
     mapsUrl: '#storesSection'
   }
 ];
@@ -338,16 +265,19 @@ const ARTICLES = [
   {
     tag: 'WHOLESALE GUIDE',
     title: 'Cara Memulai Bisnis Fashion Grosir dengan Sistem Per Seri',
-    excerpt: 'Panduan lengkap memilih koleksi fast-moving dan mengatur modal awal untuk reseller pemula.'
+    excerpt: 'Panduan lengkap memilih koleksi fast-moving dan mengatur modal awal untuk reseller pemula.',
+    photo: 'assets/products/classic-stripe-shirt.jpg'
   },
   {
     tag: 'TREND REPORT',
-    title: 'Tren Warna & Siluet Pakaian Wanita yang Paling Dicari Tahun Ini',
-    excerpt: 'Mengenal potongan outer, knitwear, dan celana high-waist dengan perputaran stok tercepat.'
+    title: 'Tren Warna & Siluet Cardigan Knitwear Paling Dicari Tahun Ini',
+    excerpt: 'Mengenal potongan outer, cardigan payet, dan motif polkadot dengan perputaran stok tercepat.',
+    photo: 'assets/products/sequin-knit-cardigan.jpg'
   },
   {
     tag: 'PARTNERSHIP',
     title: 'Solusi White Label: Jual Produk Kualitas Butik dengan Brand Sendiri',
-    excerpt: 'Bagaimana sistem produksi grosir membantu pemilik butik membangun identitas merek.'
+    excerpt: 'Bagaimana sistem produksi grosir membantu pemilik butik membangun identitas merek.',
+    photo: 'assets/products/leather-collar-work-jacket.png'
   }
 ];
