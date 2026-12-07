@@ -5,7 +5,7 @@
 
 const BRAND_CONFIG = {
   brandName: 'YOUR BRAND NAME',
-  whatsappNumber: '6281385181192', // Format internasional tanpa "+" (+62 813-8518-1192)
+  whatsappNumber: '6285714655224', // Format internasional tanpa "+" (+62 857-1465-5224)
   email: 'hello@brandanda.com'
 };
 
