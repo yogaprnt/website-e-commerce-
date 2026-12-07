@@ -152,12 +152,14 @@
     return '';
   }
 
+  function formatRupiah(num) {
+    return 'Rp ' + Number(num).toLocaleString('id-ID');
+  }
+
   function buildProductCardHtml(product) {
     const qty = state.cardQuantities[product.id] || 1;
-    const totalPcs = qty * product.pcsPerUnit;
     const hasColors = product.colors && product.colors.length > 0;
-    const selectedColor = state.cardColors[product.id] || '';
-    const needColorPick = hasColors && !selectedColor;
+    const selectedColor = state.cardColors[product.id] || (hasColors ? product.colors[0].name : '');
 
     const hasRealSinglePhoto = Boolean(product.photoFront && !product.photoHover);
     const mediaClass = hasRealSinglePhoto ? 'product-media--single' : 'product-media--swap';
@@ -189,15 +191,17 @@
                  data-swatch-name="${escapeHtml(c.name)}"></button>`
              )
              .join('')}
-           <span style="font-size:11px;color:var(--text-muted);margin-left:4px;">${selectedColor ? escapeHtml(selectedColor) : 'Pilih warna'}</span>
+           <span style="font-size:11px;color:var(--text-muted);margin-left:4px;">${escapeHtml(selectedColor)}</span>
          </div>`
       : '';
 
-    const quickAddLabel = product.soldOut
-      ? 'SOLD OUT'
-      : needColorPick
-      ? 'CHOOSE COLOR BELOW'
-      : 'QUICK ADD &rarr;';
+    const priceHtml = product.price
+      ? `<div class="product-price-cta">${formatRupiah(product.price)}</div>`
+      : `<button type="button" class="product-price-cta" data-wa-product="${product.id}" style="text-align:left">
+           Tanya Harga via WhatsApp
+         </button>`;
+
+    const quickAddLabel = product.soldOut ? 'SOLD OUT' : 'ADD TO BAG &rarr;';
 
     return `
       <article class="product-card ${getThemeClass(product)}" data-product-id="${product.id}">
@@ -205,7 +209,7 @@
           <div class="product-img-primary">${frontMedia}</div>
           ${hoverMedia ? `<div class="product-img-secondary">${hoverMedia}</div>` : ''}
 
-          <span class="product-seri-badge">Per ${escapeHtml(product.unitType)} (${product.pcsPerUnit} pcs)</span>
+          <span class="product-seri-badge">${escapeHtml(product.badgeLabel || 'Ready Stock')}</span>
           ${product.soldOut ? '<div class="product-soldout-overlay">Sold Out</div>' : ''}
 
           <div class="quick-add-box">
@@ -217,13 +221,13 @@
               <div class="quick-add-qty">
                 <button type="button" class="qty-circle-btn" data-qty-delta="-1" data-prod="${product.id}" aria-label="Decrease quantity">&minus;</button>
                 <div style="text-align:center">
-                  <span class="qa-label">QUANTITY</span>
-                  <span class="qa-val" data-qty-display="${product.id}">${qty} ${escapeHtml(product.unitType)} (${totalPcs} Pcs)</span>
+                  <span class="qa-label">QTY</span>
+                  <span class="qa-val" data-qty-display="${product.id}">${qty} pcs</span>
                 </div>
                 <button type="button" class="qty-circle-btn" data-qty-delta="1" data-prod="${product.id}" aria-label="Increase quantity">+</button>
               </div>
             </div>
-            <button type="button" class="quick-add-submit" data-quick-add="${product.id}" ${product.soldOut || needColorPick ? 'disabled' : ''}>
+            <button type="button" class="quick-add-submit" data-quick-add="${product.id}" ${product.soldOut ? 'disabled' : ''}>
               ${quickAddLabel}
             </button>
           </div>
@@ -238,10 +242,8 @@
 
         <div class="product-info">
           <div class="product-name">${escapeHtml(product.name)}</div>
-          <div class="product-sku">#${escapeHtml(product.sku)} &bull; ${escapeHtml(product.sizeLabel)}</div>
-          <button type="button" class="product-price-cta" data-wa-product="${product.id}" style="text-align:left">
-            Contact our WhatsApp for prices
-          </button>
+          <div class="product-sku">${escapeHtml(product.sizeLabel)}${product.material ? ` &bull; ${escapeHtml(product.material)}` : ''}</div>
+          ${priceHtml}
           ${swatchesHtml}
         </div>
       </article>
@@ -310,14 +312,14 @@
     if (waProdBtn) {
       const prod = PRODUCTS.find((p) => p.id === waProdBtn.dataset.waProduct);
       if (prod) {
-        const msg = encodeURIComponent(`Halo admin ${BRAND_CONFIG.brandName}, saya ingin tanya harga grosir untuk produk ${prod.name} (#${prod.sku}).`);
+        const msg = encodeURIComponent(`Halo admin ${BRAND_CONFIG.brandName}, saya ingin tanya harga & stok untuk produk ${prod.name} (${prod.sizeLabel}).`);
         window.open(`https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${msg}`, '_blank');
       }
     }
   });
 
   // ==========================================================================
-  // 4. Wholesale Cart / Bag Drawer
+  // 4. Shopping Bag / Cart Drawer (E-Commerce Retail)
   // ==========================================================================
   function addToCart(product, qty, color) {
     const existing = state.cart.find((item) => item.productId === product.id && item.color === color);
@@ -327,18 +329,19 @@
       state.cart.push({ productId: product.id, qty, color });
     }
     renderCart();
-    showToast(`${product.name} (+${qty} ${product.unitType}) masuk ke Wholesale Bag`);
+    showToast(`${product.name} (${qty} pcs) masuk ke Shopping Bag`);
   }
 
   function renderCart() {
-    let totalSeri = 0;
     let totalPcs = 0;
+    let totalPrice = 0;
+    let hasUnpriced = false;
 
     if (state.cart.length === 0) {
       cartItemsEl.innerHTML = `
         <div style="text-align:center;padding:48px 12px;color:var(--text-muted);">
-          <p style="font-family:var(--font-serif);font-size:20px;margin-bottom:8px;">Wholesale Bag Kosong</p>
-          <p style="font-size:13px;">Arahkan kursor ke produk lalu klik <strong>QUICK ADD</strong> untuk menambahkan seri.</p>
+          <p style="font-family:var(--font-serif);font-size:20px;margin-bottom:8px;">Shopping Bag Kosong</p>
+          <p style="font-size:13px;">Pilih warna pada produk lalu klik <strong>ADD TO BAG</strong> untuk mulai berbelanja.</p>
         </div>
       `;
     } else {
@@ -346,8 +349,10 @@
         .map((item, idx) => {
           const p = PRODUCTS.find((x) => x.id === item.productId);
           if (!p) return '';
-          totalSeri += item.qty;
-          totalPcs += item.qty * p.pcsPerUnit;
+          totalPcs += item.qty;
+          if (p.price) totalPrice += p.price * item.qty;
+          else hasUnpriced = true;
+          const linePrice = p.price ? formatRupiah(p.price * item.qty) : 'Konfirmasi harga via WA';
           return `
             <div class="cart-row">
               <div class="cart-thumb">
@@ -362,12 +367,12 @@
               <div style="flex:1">
                 <div style="font-weight:700;font-size:14px">${escapeHtml(p.name)}</div>
                 <div style="font-size:12px;color:var(--text-muted)">
-                  #${escapeHtml(p.sku)} &bull; ${escapeHtml(p.sizeLabel)}
-                  ${item.color ? ` &bull; Warna: ${escapeHtml(item.color)}` : ''}
+                  ${escapeHtml(p.sizeLabel)}${item.color ? ` &bull; Warna: ${escapeHtml(item.color)}` : ''}
                 </div>
+                <div style="font-size:12px;font-weight:700;color:var(--pink-primary);margin-top:2px;">${linePrice}</div>
                 <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
                   <button type="button" class="qty-circle-btn" data-cart-delta="-1" data-cart-idx="${idx}">&minus;</button>
-                  <span style="font-size:12px;font-weight:700">${item.qty} ${escapeHtml(p.unitType)} (${item.qty * p.pcsPerUnit} pcs)</span>
+                  <span style="font-size:12px;font-weight:700">${item.qty} pcs</span>
                   <button type="button" class="qty-circle-btn" data-cart-delta="1" data-cart-idx="${idx}">+</button>
                   <button type="button" data-cart-remove="${idx}" style="margin-left:auto;font-size:12px;color:var(--pink-primary);text-decoration:underline">Hapus</button>
                 </div>
@@ -378,9 +383,10 @@
         .join('');
     }
 
-    cartBadge.textContent = String(totalSeri);
-    cartBadge.setAttribute('data-count', String(totalSeri));
-    cartTotalSummary.textContent = `${totalSeri} Seri (${totalPcs} Pcs)`;
+    cartBadge.textContent = String(totalPcs);
+    cartBadge.setAttribute('data-count', String(totalPcs));
+    const priceLabel = totalPrice > 0 ? `${formatRupiah(totalPrice)}${hasUnpriced ? ' +' : ''}` : `${totalPcs} Pcs`;
+    cartTotalSummary.textContent = totalPcs === 0 ? '0 Pcs' : `${totalPcs} Pcs • ${priceLabel}`;
   }
 
   cartItemsEl.addEventListener('click', (e) => {
@@ -420,14 +426,18 @@
 
   document.getElementById('cartWhatsappBtn').addEventListener('click', () => {
     if (state.cart.length === 0) {
-      showToast('Tambahkan minimal 1 seri terlebih dahulu.');
+      showToast('Tambahkan minimal 1 produk ke Shopping Bag terlebih dahulu.');
       return;
     }
+    let grandTotal = 0;
     const lines = state.cart.map((item) => {
       const p = PRODUCTS.find((x) => x.id === item.productId);
-      return `- ${p.name} (#${p.sku})${item.color ? ` [${item.color}]` : ''}: ${item.qty} ${p.unitType} (${item.qty * p.pcsPerUnit} pcs)`;
+      const subtotal = p.price ? formatRupiah(p.price * item.qty) : 'Konfirmasi harga';
+      if (p.price) grandTotal += p.price * item.qty;
+      return `- ${p.name}${item.color ? ` (${item.color})` : ''}: ${item.qty} pcs — ${subtotal}`;
     });
-    const text = encodeURIComponent(`Halo admin ${BRAND_CONFIG.brandName}, saya ingin pesan grosir:\n${lines.join('\n')}`);
+    const totalLine = grandTotal > 0 ? `\n\nTotal: ${formatRupiah(grandTotal)}` : '';
+    const text = encodeURIComponent(`Halo admin ${BRAND_CONFIG.brandName}, saya ingin order:\n${lines.join('\n')}${totalLine}`);
     window.open(`https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${text}`, '_blank');
   });
 
@@ -439,7 +449,7 @@
       <article class="store-card">
         <div class="store-card-top">
           <h3 class="store-name">${escapeHtml(st.name)}</h3>
-          <a href="${escapeHtml(st.mapsUrl)}" class="store-visit-link">VISIT &#8599;</a>
+          <a href="${escapeHtml(st.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="store-visit-link">VISIT &#8599;</a>
         </div>
         <div class="store-address">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex-shrink:0;margin-top:2px;color:var(--pink-primary)">
@@ -448,7 +458,7 @@
           </svg>
           <span>${escapeHtml(st.address)}</span>
         </div>
-        <a href="${escapeHtml(st.mapsUrl)}" class="store-directions">GET DIRECTIONS</a>
+        <a href="${escapeHtml(st.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="store-directions">GET DIRECTIONS</a>
       </article>
     `
   ).join('');
@@ -528,23 +538,23 @@
 
   function renderAboutSubpage() {
     subpageView.innerHTML = `
-      <h1 class="section-heading">ABOUT <strong>OUR BRAND</strong></h1>
+      <h1 class="section-heading">ABOUT <strong>SHOP.AT.AKARA</strong></h1>
       <div class="about-grid">
         <div style="aspect-ratio:4/5;border-radius:var(--radius-md);overflow:hidden;">
-          <img src="assets/products/classic-stripe-shirt.jpg" alt="MonSkuyy Clothing Co. Collection" style="width:100%;height:100%;object-fit:cover;" />
+          <img src="assets/products/classic-stripe-shirt.jpg" alt="Shop.at.akara Collection" style="width:100%;height:100%;object-fit:cover;" />
         </div>
         <div>
           <h2 style="font-family:var(--font-serif);font-size:34px;color:var(--pink-primary);margin-bottom:16px;">
-            Mitra Grosir Fashion Terpercaya di Segala Skala
+            Fashion Harian yang Nyaman, Rapi, &amp; Mudah Dipadupadankan
           </h2>
           <p style="color:var(--text-body);margin-bottom:16px;font-size:16px;">
-            Bagian ini adalah kerangka halaman <strong>About</strong> yang dapat Anda isi dengan cerita brand, keunggulan bahan, sistem minimal order per seri, serta program reseller atau white label.
+            <strong>Shop.at.akara</strong> menghadirkan pilihan kemeja katun, knitwear, dan outer bergaya modern yang nyaman dipakai sehari-hari dengan detail ukuran dan warna yang jelas.
           </p>
           <p style="color:var(--text-muted);margin-bottom:24px;font-size:15px;">
-            Minimal order mulai dari 1 seri, stok siap kirim, dan pembaruan model rutin setiap minggu untuk menjaga toko mitra selalu up-to-date.
+            Anda dapat berbelanja satuan langsung melalui website atau mengunjungi toko kami di Super Bazaar Busana Candrabaga.
           </p>
           <button type="button" class="hero-btn" style="opacity:1;transform:none;background:var(--pink-primary);color:var(--bg-cream-alt);" id="aboutPartnerBtn">
-            HUBUNGI ADMIN KEMITRAAN
+            CHAT ADMIN SHOP.AT.AKARA
           </button>
         </div>
       </div>
