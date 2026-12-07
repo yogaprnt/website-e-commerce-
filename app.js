@@ -159,6 +159,9 @@
     const selectedColor = state.cardColors[product.id] || '';
     const needColorPick = hasColors && !selectedColor;
 
+    const hasRealSinglePhoto = Boolean(product.photoFront && !product.photoHover);
+    const mediaClass = hasRealSinglePhoto ? 'product-media--single' : 'product-media--swap';
+
     const frontMedia = product.photoFront
       ? `<img src="${escapeHtml(product.photoFront)}" alt="${escapeHtml(product.name)}" style="width:100%;height:100%;object-fit:cover;" />`
       : `<div class="photo-placeholder ${getPlaceholderVariant(product)}">
@@ -168,6 +171,8 @@
 
     const hoverMedia = product.photoHover
       ? `<img src="${escapeHtml(product.photoHover)}" alt="${escapeHtml(product.name)} detail" style="width:100%;height:100%;object-fit:cover;" />`
+      : hasRealSinglePhoto
+      ? ''
       : `<div class="photo-placeholder photo-placeholder--hover">
            <div class="placeholder-label">Foto Detail / Belakang<br/>(Saat Hover)</div>
          </div>`;
@@ -196,9 +201,9 @@
 
     return `
       <article class="product-card ${getThemeClass(product)}" data-product-id="${product.id}">
-        <div class="product-media">
+        <div class="product-media ${mediaClass}">
           <div class="product-img-primary">${frontMedia}</div>
-          <div class="product-img-secondary">${hoverMedia}</div>
+          ${hoverMedia ? `<div class="product-img-secondary">${hoverMedia}</div>` : ''}
 
           <span class="product-seri-badge">Per ${escapeHtml(product.unitType)} (${product.pcsPerUnit} pcs)</span>
           ${product.soldOut ? '<div class="product-soldout-overlay">Sold Out</div>' : ''}
@@ -346,9 +351,13 @@
           return `
             <div class="cart-row">
               <div class="cart-thumb">
-                <div class="photo-placeholder ${getPlaceholderVariant(p)}" style="padding:4px">
-                  <div class="placeholder-label" style="font-size:9px">#${escapeHtml(p.sku)}</div>
-                </div>
+                ${
+                  p.photoFront
+                    ? `<img src="${escapeHtml(p.photoFront)}" alt="${escapeHtml(p.name)}" style="width:100%;height:100%;object-fit:cover;" />`
+                    : `<div class="photo-placeholder ${getPlaceholderVariant(p)}" style="padding:4px">
+                         <div class="placeholder-label" style="font-size:9px">#${escapeHtml(p.sku)}</div>
+                       </div>`
+                }
               </div>
               <div style="flex:1">
                 <div style="font-weight:700;font-size:14px">${escapeHtml(p.name)}</div>
