@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shop.at.akara — Fashion Store Wanita, Pria &amp; Anak</title>
+  <title>Shop.at.akara — Curated Cotton Shirts &amp; Knitwear Collection</title>
   <meta name="description"
-    content="Shop.at.akara — E-commerce fashion wanita, pria, dan anak dengan koleksi pilihan dan bahan nyaman." />
+    content="Shop.at.akara — Koleksi pilihan kemeja katun dan knitwear nyaman dengan desain timeless dan detail ukuran yang jelas." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -16,7 +16,6 @@
 </head>
 
 <body>
-
   <!-- =======================================================================
        FIXED TOP NAVBAR
        ======================================================================= -->
@@ -28,9 +27,7 @@
 
       <div class="nav-links">
         <a href="#home" class="nav-link active" data-nav="home">HOME</a>
-        <a href="#women" class="nav-link" data-nav="women">WOMEN</a>
-        <a href="#men" class="nav-link nav-link--men" data-nav="men">MEN</a>
-        <a href="#kids" class="nav-link" data-nav="kids">KIDS</a>
+        <a href="#product" class="nav-link" data-nav="product">PRODUCT</a>
         <a href="#about" class="nav-link" data-nav="about">ABOUT</a>
         <a href="#articles" class="nav-link" data-nav="articles">ARTICLES</a>
       </div>
@@ -73,11 +70,9 @@
     </div>
     <div class="mobile-drawer-links">
       <a href="#home" class="mobile-drawer-link" data-nav="home"><span>Home</span><span>&rarr;</span></a>
-      <a href="#women" class="mobile-drawer-link" data-nav="women"><span>Women</span><span>&rarr;</span></a>
-      <a href="#men" class="mobile-drawer-link" data-nav="men"><span>Men</span><span>&rarr;</span></a>
-      <a href="#kids" class="mobile-drawer-link" data-nav="kids"><span>Kids</span><span>&rarr;</span></a>
-      <a href="#articles" class="mobile-drawer-link" data-nav="articles"><span>Articles</span><span>&rarr;</span></a>
+      <a href="#product" class="mobile-drawer-link" data-nav="product"><span>Product</span><span>&rarr;</span></a>
       <a href="#about" class="mobile-drawer-link" data-nav="about"><span>About</span><span>&rarr;</span></a>
+      <a href="#articles" class="mobile-drawer-link" data-nav="articles"><span>Articles</span><span>&rarr;</span></a>
     </div>
     <div class="mobile-drawer-footer">
       <button id="mobileCartBtn" class="mobile-util-btn" type="button">
@@ -101,37 +96,37 @@
        MAIN APP ROOT (Home View + Dynamic Category / About / Articles Views)
        ======================================================================= -->
   <main id="appMain">
-
     <!-- ===================== HOME VIEW ===================== -->
     <div id="homeView">
-
       <!-- SECTION 1: 5-Slide Full-Bleed Hero Carousel -->
       <section class="hero-section" aria-label="Featured Collections">
         <div id="heroSlides" class="hero-slides">
           <!-- Slide 1 -->
           <div class="hero-slide active">
             <div class="hero-bg">
-              <img src="assets/products/botanical-stripe-shirt.jpg" alt="" class="hero-bg-blur" />
+              <img src="assets/collections/CESYA STRIPE EMBROIDERY SHIRT COTTON.jpeg" alt="" class="hero-bg-blur" />
             </div>
             <div class="hero-content">
               <div class="hero-copy">
-                <span class="hero-eyebrow-pill">Shop.at.akara &bull; New Collection</span>
-                <h1 class="hero-h1 hero-h1--sm">APPAREL FOR ALL</h1>
+                <span class="hero-eyebrow-pill">Shop.at.akara &bull; Signature Collection</span>
+                <h1 class="hero-h1 hero-h1--sm">CURATED DAILY</h1>
                 <h2 class="hero-h2">STYLES</h2>
-                <p class="hero-subtitle">Koleksi kemeja katun &amp; rajut pilihan dengan bahan lembut, potongan rapi,
-                  dan nyaman dipakai sehari-hari.</p>
-                <a href="#women" class="hero-btn" data-nav="women">SHOP NOW</a>
+                <p class="hero-subtitle">
+                  Koleksi kemeja katun &amp; rajut pilihan dengan bahan
+                  lembut, potongan rapi, dan nyaman dipakai sehari-hari.
+                </p>
+                <a href="#product" class="hero-btn" data-nav="product">SHOP PRODUCT</a>
               </div>
               <div class="hero-showcase">
                 <div class="hero-frame-main">
-                  <img src="assets/products/botanical-stripe-shirt.jpg" alt="Cesya Stripe Embroidery Shirt Cotton" />
+                  <img src="assets/collections/CESYA STRIPE EMBROIDERY SHIRT COTTON.jpeg" alt="Cesya Stripe Embroidery Shirt Cotton" />
                 </div>
                 <div class="hero-frame-secondary">
-                  <img src="assets/products/classic-stripe-shirt.jpg" alt="Sheva Stripe Shirt Cotton" />
+                  <img src="assets/collections/SHEVA STRIPE SHIRT COTTON.jpeg" alt="Sheva Stripe Shirt Cotton" />
                 </div>
                 <div class="hero-badge-float">
                   <strong>Cesya Stripe Shirt</strong>
-                  <span>Rp 179.000 &bull; LD 124</span>
+                  <span>Rp 179.000 &bull; 3 Warna</span>
                 </div>
               </div>
             </div>
@@ -140,23 +135,25 @@
           <!-- Slide 2 -->
           <div class="hero-slide">
             <div class="hero-bg">
-              <img src="assets/products/sequin-knit-cardigan.jpg" alt="" class="hero-bg-blur" />
+              <img src="assets/collections/Aluna Cardigan Knit.jpeg" alt="" class="hero-bg-blur" />
             </div>
             <div class="hero-content">
               <div class="hero-copy">
-                <span class="hero-eyebrow-pill">Women Collection</span>
-                <h1 class="hero-h1 hero-h1--xl">WOMEN</h1>
-                <h2 class="hero-h2">DESERVE THE BEST</h2>
-                <p class="hero-subtitle">Temukan Aluna Cardigan Knit, Hyve Polka Peplum Knit, hingga Sheva Stripe Shirt
-                  favorit di Shop.at.akara.</p>
-                <a href="#women" class="hero-btn" data-nav="women">SHOP WOMEN</a>
+                <span class="hero-eyebrow-pill">New Arrival &bull; Embellished Knit</span>
+                <h1 class="hero-h1 hero-h1--xl">ALUNA</h1>
+                <h2 class="hero-h2">CARDIGAN KNIT</h2>
+                <p class="hero-subtitle">
+                  Temukan Aluna Cardigan Knit, Hyve Polka Peplum Knit, hingga
+                  Sheva Stripe Shirt favorit di Shop.at.akara.
+                </p>
+                <a href="#product" class="hero-btn" data-nav="product">VIEW PRODUCT</a>
               </div>
               <div class="hero-showcase">
                 <div class="hero-frame-main">
-                  <img src="assets/products/sequin-knit-cardigan.jpg" alt="Aluna Cardigan Knit" />
+                  <img src="assets/collections/Aluna Cardigan Knit.jpeg" alt="Aluna Cardigan Knit" />
                 </div>
                 <div class="hero-frame-secondary">
-                  <img src="assets/products/polka-dot-cardigan.jpg" alt="Hyve Polka Peplum Knit" />
+                  <img src="assets/collections/Hyve Polka Peplum.jpeg" alt="Hyve Polka Peplum Knit" />
                 </div>
                 <div class="hero-badge-float">
                   <strong>Aluna Cardigan Knit</strong>
@@ -168,30 +165,30 @@
 
           <!-- Slide 3 -->
           <div class="hero-slide">
-            <div class="hero-bg hero-bg--men">
-              <img src="assets/products/striped-knit-sweater.jpg" alt="" class="hero-bg-blur" />
+            <div class="hero-bg">
+              <img src="assets/collections/ASHA STRIPE O NECK TOP KNIT.jpeg" alt="" class="hero-bg-blur" />
             </div>
             <div class="hero-content">
               <div class="hero-copy">
-                <span class="hero-eyebrow-pill"
-                  style="color:var(--men-navy);border-color:rgba(6,18,42,0.25);background:rgba(6,18,42,0.08)">Unisex
-                  &amp; Men Fits</span>
-                <h1 class="hero-h1 hero-h1--sm">TIMELESS FITS FOR</h1>
-                <h2 class="hero-h2">MEN</h2>
-                <p class="hero-subtitle">Potongan kasual modern mulai dari knitwear stripe, jaket kerja, hingga barrel
-                  denim.</p>
-                <a href="#men" class="hero-btn" data-nav="men">SHOP MEN</a>
+                <span class="hero-eyebrow-pill">Cozy Knitwear &bull; Ready Stock</span>
+                <h1 class="hero-h1 hero-h1--sm">TIMELESS STRIPES</h1>
+                <h2 class="hero-h2">ASHA KNIT</h2>
+                <p class="hero-subtitle">
+                  Atasan rajut motif stripe dengan kerah bulat simpel, bahan
+                  lembut tidak gatal, dan nyaman untuk aktivitas harian.
+                </p>
+                <a href="#product" class="hero-btn" data-nav="product">SHOP PRODUCT</a>
               </div>
               <div class="hero-showcase">
                 <div class="hero-frame-main">
-                  <img src="assets/products/striped-knit-sweater.jpg" alt="Asha Stripe O Neck Top Knit" />
+                  <img src="assets/collections/ASHA STRIPE O NECK TOP KNIT.jpeg" alt="Asha Stripe O Neck Top Knit" />
                 </div>
                 <div class="hero-frame-secondary">
-                  <img src="assets/products/classic-stripe-shirt.jpg" alt="Sheva Stripe Shirt Cotton" />
+                  <img src="assets/collections/Aluna Cardigan Knit.jpeg" alt="Aluna Cardigan Knit" />
                 </div>
                 <div class="hero-badge-float">
-                  <strong style="color:var(--men-navy)">Asha O Neck Knit</strong>
-                  <span>Rp 144.000 &bull; LD 110–160</span>
+                  <strong>Asha O Neck Knit</strong>
+                  <span>Rp 144.000 &bull; 3 Warna</span>
                 </div>
               </div>
             </div>
@@ -199,30 +196,30 @@
 
           <!-- Slide 4 -->
           <div class="hero-slide">
-            <div class="hero-bg hero-bg--kids">
-              <img src="assets/products/polka-dot-cardigan.jpg" alt="" class="hero-bg-blur" />
+            <div class="hero-bg">
+              <img src="assets/collections/Hyve Polka Peplum.jpeg" alt="" class="hero-bg-blur" />
             </div>
             <div class="hero-content">
               <div class="hero-copy">
-                <span class="hero-eyebrow-pill"
-                  style="color:var(--boys-blue);border-color:rgba(11,150,225,0.25);background:rgba(11,150,225,0.08)">Playful
-                  Everyday Styles</span>
-                <h1 class="hero-h1 hero-h1--xl">KIDS</h1>
-                <h2 class="hero-h2">DRESSED TO PLAY</h2>
-                <p class="hero-subtitle">Bahan lembut, kardigan rajut pastel &amp; celana pendek katun yang nyaman
-                  dipakai seharian.</p>
-                <a href="#kids" class="hero-btn" data-nav="kids">SHOP KIDS</a>
+                <span class="hero-eyebrow-pill">Best Seller &bull; Classy Peplum</span>
+                <h1 class="hero-h1 hero-h1--xl">HYVE</h1>
+                <h2 class="hero-h2">POLKA PEPLUM</h2>
+                <p class="hero-subtitle">
+                  Atasan rajut polkadot dengan list kontras yang manis dan
+                  feminin, ringan serta nyaman dipakai seharian.
+                </p>
+                <a href="#product" class="hero-btn" data-nav="product">EXPLORE PRODUCT</a>
               </div>
               <div class="hero-showcase">
                 <div class="hero-frame-main">
-                  <img src="assets/products/polka-dot-cardigan.jpg" alt="Hyve Polka Peplum Knit" />
+                  <img src="assets/collections/Hyve Polka Peplum.jpeg" alt="Hyve Polka Peplum Knit" />
                 </div>
                 <div class="hero-frame-secondary">
-                  <img src="assets/products/sequin-knit-cardigan.jpg" alt="Aluna Cardigan Knit" />
+                  <img src="assets/collections/ASHA STRIPE O NECK TOP KNIT.jpeg" alt="Asha Stripe O Neck Top Knit" />
                 </div>
                 <div class="hero-badge-float">
-                  <strong style="color:var(--boys-blue)">Hyve Polka Knit</strong>
-                  <span>Rp 168.000 &bull; Ready Stock</span>
+                  <strong>Hyve Polka Knit</strong>
+                  <span>Rp 168.000 &bull; 3 Warna</span>
                 </div>
               </div>
             </div>
@@ -231,23 +228,25 @@
           <!-- Slide 5 -->
           <div class="hero-slide">
             <div class="hero-bg">
-              <img src="assets/products/classic-stripe-shirt.jpg" alt="" class="hero-bg-blur" />
+              <img src="assets/collections/SHEVA STRIPE SHIRT COTTON.jpeg" alt="" class="hero-bg-blur" />
             </div>
             <div class="hero-content">
               <div class="hero-copy">
                 <span class="hero-eyebrow-pill">Online &amp; Offline Store</span>
                 <h1 class="hero-h1 hero-h1--xs">SHOP ONLINE OR</h1>
                 <h2 class="hero-h2">IN STORE</h2>
-                <p class="hero-subtitle">Belanja satuan langsung lewat website, konsultasi ukuran via WhatsApp, atau
-                  kunjungi toko kami.</p>
+                <p class="hero-subtitle">
+                  Belanja satuan langsung lewat website, konsultasi ukuran via
+                  WhatsApp, atau kunjungi toko kami.
+                </p>
                 <a href="#storesSection" class="hero-btn" data-nav="home">VISIT OUR STORE</a>
               </div>
               <div class="hero-showcase">
                 <div class="hero-frame-main">
-                  <img src="assets/products/classic-stripe-shirt.jpg" alt="Sheva Stripe Shirt Cotton" />
+                  <img src="assets/collections/SHEVA STRIPE SHIRT COTTON.jpeg" alt="Sheva Stripe Shirt Cotton" />
                 </div>
                 <div class="hero-frame-secondary">
-                  <img src="assets/products/botanical-stripe-shirt.jpg" alt="Cesya Stripe Embroidery Shirt" />
+                  <img src="assets/collections/CESYA STRIPE EMBROIDERY SHIRT COTTON.jpeg" alt="Cesya Stripe Embroidery Shirt" />
                 </div>
                 <div class="hero-badge-float">
                   <strong>Sheva Stripe Shirt</strong>
@@ -274,71 +273,80 @@
 
       <!-- SECTION 2: Explore Our Collection (4-Column Editorial Grid) -->
       <section class="collection-section">
-        <h2 class="section-heading">EXPLORE OUR <strong>COLLECTION</strong></h2>
+        <h2 class="section-heading">
+          EXPLORE OUR <strong>COLLECTION</strong>
+        </h2>
 
         <div class="collection-grid">
           <article class="collection-card">
-            <a href="#men" class="collection-img-box" data-nav="men" data-sub="Pants">
+            <a href="#product" class="collection-img-box" data-nav="product" data-sub="Shirts">
               <div class="collection-img-inner">
-                <img src="assets/products/men-barrel-denim-pants.png" alt="Barrel Denim Pants" />
+                <img src="assets/collections/CESYA STRIPE EMBROIDERY SHIRT COTTON.jpeg" alt="Cesya Stripe Embroidery Shirt Cotton" />
               </div>
             </a>
             <div class="collection-meta">
-              <div class="collection-eyebrow">ENDLESS STYLE</div>
-              <a href="#men" class="collection-title" data-nav="men" data-sub="Pants">
-                <span>ALLURING <strong>PANTS</strong></span>
+              <div class="collection-eyebrow">ARTISAN EMBROIDERY</div>
+              <a href="#product" class="collection-title" data-nav="product" data-sub="Shirts">
+                <span>CESYA <strong>SHIRT</strong></span>
                 <span class="collection-arrow">&rarr;</span>
               </a>
-              <p class="collection-desc">Build endless looks with versatile barrel &amp; short pants for every occasion.
+              <p class="collection-desc">
+                Kemeja stripe katun dengan detail bordir floral yang artistik dan adem.
               </p>
             </div>
           </article>
 
           <article class="collection-card">
-            <a href="#men" class="collection-img-box" data-nav="men" data-sub="Tops">
+            <a href="#product" class="collection-img-box" data-nav="product" data-sub="Shirts">
               <div class="collection-img-inner">
-                <img src="assets/products/leather-collar-work-jacket.png" alt="Leather Collar Boxy Work Jacket" />
-              </div>
-            </a>
-            <div class="collection-meta">
-              <div class="collection-eyebrow">LAYERS TO LOVE</div>
-              <a href="#men" class="collection-title" data-nav="men" data-sub="Tops">
-                <span>VERSATILE <strong>OUTERS</strong></span>
-                <span class="collection-arrow">&rarr;</span>
-              </a>
-              <p class="collection-desc">Brace any weather in style with our ever-ready jackets &amp; cardigans.</p>
-            </div>
-          </article>
-
-          <article class="collection-card">
-            <a href="#women" class="collection-img-box" data-nav="women" data-sub="Outers">
-              <div class="collection-img-inner">
-                <img src="assets/products/sequin-knit-cardigan.jpg" alt="Sequin Embellished Knit Cardigan" />
-              </div>
-            </a>
-            <div class="collection-meta">
-              <div class="collection-eyebrow">COZY ESSENTIALS</div>
-              <a href="#women" class="collection-title" data-nav="women" data-sub="Outers">
-                <span>TIMELESS <strong>KNITWEAR</strong></span>
-                <span class="collection-arrow">&rarr;</span>
-              </a>
-              <p class="collection-desc">Step into the spotlight with our soft, boutique-grade knit cardigans.</p>
-            </div>
-          </article>
-
-          <article class="collection-card">
-            <a href="#women" class="collection-img-box" data-nav="women" data-sub="Tops">
-              <div class="collection-img-inner">
-                <img src="assets/products/botanical-stripe-shirt.jpg" alt="Botanical Applique Striped Shirt" />
+                <img src="assets/collections/SHEVA STRIPE SHIRT COTTON.jpeg" alt="Sheva Stripe Shirt Cotton" />
               </div>
             </a>
             <div class="collection-meta">
               <div class="collection-eyebrow">EVERYDAY CLASSICS</div>
-              <a href="#women" class="collection-title" data-nav="women" data-sub="Tops">
-                <span>STRIPED <strong>SHIRTS</strong></span>
+              <a href="#product" class="collection-title" data-nav="product" data-sub="Shirts">
+                <span>SHEVA <strong>SHIRT</strong></span>
                 <span class="collection-arrow">&rarr;</span>
               </a>
-              <p class="collection-desc">Effortless daily silhouettes crafted from crisp poplin &amp; cotton.</p>
+              <p class="collection-desc">
+                Siluet oversize berbahan katun lembut yang mudah dipadupadankan.
+              </p>
+            </div>
+          </article>
+
+          <article class="collection-card">
+            <a href="#product" class="collection-img-box" data-nav="product" data-sub="Knitwear">
+              <div class="collection-img-inner">
+                <img src="assets/collections/Aluna Cardigan Knit.jpeg" alt="Aluna Cardigan Knit" />
+              </div>
+            </a>
+            <div class="collection-meta">
+              <div class="collection-eyebrow">FEMININE ELEGANCE</div>
+              <a href="#product" class="collection-title" data-nav="product" data-sub="Knitwear">
+                <span>ALUNA <strong>CARDIGAN</strong></span>
+                <span class="collection-arrow">&rarr;</span>
+              </a>
+              <p class="collection-desc">
+                Cardigan rajut lembut dengan sentuhan payet manis untuk tampilan elegan.
+              </p>
+            </div>
+          </article>
+
+          <article class="collection-card">
+            <a href="#product" class="collection-img-box" data-nav="product" data-sub="Knitwear">
+              <div class="collection-img-inner">
+                <img src="assets/collections/Hyve Polka Peplum.jpeg" alt="Hyve Polka Peplum & Asha Knitwear" />
+              </div>
+            </a>
+            <div class="collection-meta">
+              <div class="collection-eyebrow">COZY ESSENTIALS</div>
+              <a href="#product" class="collection-title" data-nav="product" data-sub="Knitwear">
+                <span>KNITWEAR <strong>SERIES</strong></span>
+                <span class="collection-arrow">&rarr;</span>
+              </a>
+              <p class="collection-desc">
+                Pilihan rajut playful dan classy mulai dari Hyve Polka hingga Asha Knit.
+              </p>
             </div>
           </article>
         </div>
@@ -360,8 +368,11 @@
             </div>
             <div class="unique-content">
               <h3 class="unique-header">Curated Style<br />Haven</h3>
-              <p class="unique-desc">Koleksi pilihan <strong>Shop.at.akara</strong> yang dikurasi dengan teliti agar
-                Anda selalu tampil rapi, stylish, dan percaya diri di setiap kesempatan.</p>
+              <p class="unique-desc">
+                Koleksi pilihan <strong>Shop.at.akara</strong> yang dikurasi
+                dengan teliti agar Anda selalu tampil rapi, stylish, dan
+                percaya diri di setiap kesempatan.
+              </p>
             </div>
           </div>
 
@@ -370,8 +381,11 @@
               <img src="assets/products/botanical-stripe-shirt.jpg" alt="Effortless Daily Styling" />
             </div>
             <div class="unique-content unique-content--split">
-              <p class="unique-desc">Mulai dari kemeja katun bordir hingga rajut lembut, setiap model dirancang agar
-                <strong>mudah dipadupadankan</strong> untuk kerja maupun santai.
+              <p class="unique-desc">
+                Mulai dari kemeja katun bordir hingga rajut lembut, setiap
+                model dirancang agar
+                <strong>mudah dipadupadankan</strong> untuk kerja maupun
+                santai.
               </p>
               <h3 class="unique-header">Effortless Daily<br />Styling</h3>
             </div>
@@ -383,8 +397,11 @@
             </div>
             <div class="unique-content">
               <h3 class="unique-header">Boutique Look<br />For Less</h3>
-              <p class="unique-desc">Detail jahitan rapi, bahan katun dan rajut yang nyaman di kulit, serta harga yang
-                tetap <strong>terjangkau</strong> dan <strong>transparan</strong>.</p>
+              <p class="unique-desc">
+                Detail jahitan rapi, bahan katun dan rajut yang nyaman di
+                kulit, serta harga yang tetap <strong>terjangkau</strong> dan
+                <strong>transparan</strong>.
+              </p>
             </div>
           </div>
 
@@ -393,20 +410,26 @@
               <img src="assets/products/striped-knit-sweater.jpg" alt="Timeless & Trendy Fits" />
             </div>
             <div class="unique-content unique-content--split">
-              <p class="unique-desc">Perpaduan siluet klasik yang tak lekang waktu dan sentuhan warna tren terkini agar
-                lemari pakaian Anda selalu <strong>fresh</strong>.</p>
+              <p class="unique-desc">
+                Perpaduan siluet klasik yang tak lekang waktu dan sentuhan
+                warna tren terkini agar lemari pakaian Anda selalu
+                <strong>fresh</strong>.
+              </p>
               <h3 class="unique-header">Timeless &amp;<br />Trendy Fits</h3>
             </div>
           </div>
 
           <div class="unique-slide">
             <div class="unique-bg">
-              <img src="assets/products/leather-collar-work-jacket.png" alt="Easy Shopping Experience" />
+              <img src="assets/collections/Aluna Cardigan Knit.jpeg" alt="Easy Shopping Experience" />
             </div>
             <div class="unique-content">
               <h3 class="unique-header">Easy<br />Shopping Experience</h3>
-              <p class="unique-desc">Pilih warna, cek detail ukuran <strong>LD &amp; Panjang</strong>, masukkan ke
-                Shopping Bag, dan checkout cepat langsung ke WhatsApp admin.</p>
+              <p class="unique-desc">
+                Pilih warna, cek detail ukuran
+                <strong>LD &amp; Panjang</strong>, masukkan ke Shopping Bag,
+                dan checkout cepat langsung ke WhatsApp admin.
+              </p>
             </div>
           </div>
 
@@ -415,19 +438,25 @@
               <img src="assets/products/polka-dot-cardigan.jpg" alt="Quality Checked Always" />
             </div>
             <div class="unique-content unique-content--split">
-              <p class="unique-desc">Setiap produk melewati pengecekan kualitas terlebih dahulu sebelum dikirim agar
-                sampai ke tangan Anda dalam kondisi <strong>terbaik</strong>.</p>
+              <p class="unique-desc">
+                Setiap produk melewati pengecekan kualitas terlebih dahulu
+                sebelum dikirim agar sampai ke tangan Anda dalam kondisi
+                <strong>terbaik</strong>.
+              </p>
               <h3 class="unique-header">Quality Checked<br />Always</h3>
             </div>
           </div>
 
           <div class="unique-slide">
             <div class="unique-bg">
-              <img src="assets/products/men-uv-hoodie-jacket.png" alt="Online & In-Store Visit" />
+              <img src="assets/collections/CESYA STRIPE EMBROIDERY SHIRT COTTON.jpeg" alt="Online & In-Store Visit" />
             </div>
             <div class="unique-content">
               <h3 class="unique-header">Online &amp;<br />In-Store Visit</h3>
-              <p class="unique-desc">Belanja online dari mana saja Kunjungi <strong>Shop.at.akara</strong> .</p>
+              <p class="unique-desc">
+                Belanja online dari mana saja atau kunjungi
+                <strong>Shop.at.akara</strong> secara langsung.
+              </p>
             </div>
           </div>
         </div>
@@ -445,11 +474,11 @@
         </div>
       </section>
 
-      <!-- SECTION 4: Our Favorite Tops Product Carousel -->
+      <!-- SECTION 4: Curated Signature Products Carousel -->
       <section class="carousel-section">
-        <h2 class="section-heading">OUR FAVORITE <strong>TOPS</strong></h2>
+        <h2 class="section-heading">OUR SIGNATURE <strong>PRODUCTS</strong></h2>
         <div class="carousel-shell">
-          <button class="carousel-arrow" type="button" data-carousel-prev="topsTrack" aria-label="Previous tops">
+          <button class="carousel-arrow" type="button" data-carousel-prev="topsTrack" aria-label="Previous products">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M15 18l-6-6 6-6"></path>
             </svg>
@@ -457,7 +486,7 @@
           <div id="topsViewport" class="carousel-viewport">
             <div id="topsTrack" class="carousel-track"></div>
           </div>
-          <button class="carousel-arrow" type="button" data-carousel-next="topsTrack" aria-label="Next tops">
+          <button class="carousel-arrow" type="button" data-carousel-next="topsTrack" aria-label="Next products">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M9 18l6-6-6-6"></path>
             </svg>
@@ -468,21 +497,23 @@
       <!-- SECTION 5: Editorial Banner #1 -->
       <section class="editorial-banner">
         <div class="editorial-banner-bg">
-          <img src="assets/products/classic-stripe-shirt.jpg" alt="Simple Fashion Lasting Impressions" />
+          <img src="assets/collections/SHEVA STRIPE SHIRT COTTON.jpeg" alt="Simple Fashion Lasting Impressions" />
         </div>
         <div class="editorial-banner-inner">
           <h2>Simple Fashion</h2>
           <h3>Lasting Impressions</h3>
-          <a href="#women" class="banner-cta" data-nav="women">EXPLORE OUR COLLECTION</a>
+          <a href="#product" class="banner-cta" data-nav="product">EXPLORE OUR PRODUCT</a>
         </div>
       </section>
 
-      <!-- SECTION 6: Must Have Trousers & Outers Product Carousel -->
+      <!-- SECTION 6: Must Have Knitwear & Cardigans Carousel -->
       <section class="carousel-section">
-        <h2 class="section-heading">MUST HAVE <strong>BOTTOMS &amp; OUTERS</strong></h2>
+        <h2 class="section-heading">
+          MUST HAVE <strong>KNITWEAR</strong>
+        </h2>
         <div class="carousel-shell">
           <button class="carousel-arrow" type="button" data-carousel-prev="trousersTrack"
-            aria-label="Previous trousers">
+            aria-label="Previous knitwear">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M15 18l-6-6 6-6"></path>
             </svg>
@@ -490,7 +521,7 @@
           <div id="trousersViewport" class="carousel-viewport">
             <div id="trousersTrack" class="carousel-track"></div>
           </div>
-          <button class="carousel-arrow" type="button" data-carousel-next="trousersTrack" aria-label="Next trousers">
+          <button class="carousel-arrow" type="button" data-carousel-next="trousersTrack" aria-label="Next knitwear">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M9 18l6-6-6-6"></path>
             </svg>
@@ -501,19 +532,21 @@
       <!-- SECTION 7: Editorial Banner #2 -->
       <section class="editorial-banner">
         <div class="editorial-banner-bg">
-          <img src="assets/products/sequin-knit-cardigan.jpg" alt="Embrace your Inner Beauty" />
+          <img src="assets/collections/Aluna Cardigan Knit.jpeg" alt="Embrace your Inner Beauty" />
         </div>
         <div class="editorial-banner-inner">
           <h2>Embrace your</h2>
           <h3>Inner Beauty</h3>
-          <a href="#women" class="banner-cta" data-nav="women">EXPLORE OUR COLLECTION</a>
+          <a href="#product" class="banner-cta" data-nav="product">EXPLORE OUR PRODUCT</a>
         </div>
       </section>
 
       <!-- SECTION 8: Visit Our Stores (Sticky Map + Store Directory) -->
       <section id="storesSection" class="stores-section">
         <div class="stores-sticky-header">
-          <h2 class="section-heading" style="margin-bottom:0">VISIT OUR <strong>STORES</strong></h2>
+          <h2 class="section-heading" style="margin-bottom: 0">
+            VISIT OUR <strong>STORES</strong>
+          </h2>
         </div>
 
         <div class="stores-layout">
@@ -522,22 +555,29 @@
             <div class="stores-map-overlay">
               <span class="stores-map-tag">Official Store Location</span>
               <strong>Shop.at.akara</strong>
-              <p>Kunjungi toko fisik Shop.at.akara atau lihat rute langsung di Google Maps.</p>
-              <a href="https://maps.app.goo.gl/wAJU3Rh9uc3EnYqD6" target="_blank" rel="noopener noreferrer"
-                style="display:inline-block;margin-top:10px;font-size:12px;font-weight:800;color:var(--pink-primary);text-decoration:underline;">Buka
-                di Google Maps &#8599;</a>
+              <p>
+                Kunjungi toko fisik Shop.at.akara atau lihat rute langsung di
+                Google Maps.
+              </p>
+              <a href="https://maps.app.goo.gl/wAJU3Rh9uc3EnYqD6" target="_blank" rel="noopener noreferrer" style="
+                    display: inline-block;
+                    margin-top: 10px;
+                    font-size: 12px;
+                    font-weight: 800;
+                    color: var(--brown-primary);
+                    text-decoration: underline;
+                  ">Buka di Google Maps &#8599;</a>
             </div>
           </div>
 
           <div id="storesList" class="stores-list"></div>
         </div>
       </section>
+    </div>
+    <!-- /#homeView -->
 
-    </div><!-- /#homeView -->
-
-    <!-- ===================== DYNAMIC SUBPAGE VIEW (Women / Men / Kids / About / Articles / Search) ===================== -->
+    <!-- ===================== DYNAMIC SUBPAGE VIEW (Product / About / Articles / Search) ===================== -->
     <div id="subpageView" class="subpage-container" hidden></div>
-
   </main>
 
   <!-- =======================================================================
@@ -561,8 +601,9 @@
 
         <label class="newsletter-agree">
           <input id="newsletterCheck" type="checkbox" />
-          <span>I agree with the <a href="#about" data-nav="about">privacy policy</a> and <a href="#about"
-              data-nav="about">terms of use</a></span>
+          <span>I agree with the
+            <a href="#about" data-nav="about">privacy policy</a> and
+            <a href="#about" data-nav="about">terms of use</a></span>
         </label>
         <div id="newsletterFeedback" class="newsletter-feedback"></div>
 
@@ -591,25 +632,22 @@
 
       <div class="footer-links-grid">
         <div>
-          <h4 class="footer-col-title">Women</h4>
+          <h4 class="footer-col-title">Product</h4>
           <div class="footer-col-list">
-            <a href="#women" data-nav="women" data-sub="All">All Collection</a>
-            <a href="#women" data-nav="women" data-sub="Tops">Shirts &amp; Tops</a>
-            <a href="#women" data-nav="women" data-sub="Tops">Knit Sweaters</a>
-            <a href="#women" data-nav="women" data-sub="Outers">Outers &amp; Cardigans</a>
+            <a href="#product" data-nav="product" data-sub="All">All 5 Products</a>
+            <a href="#product" data-nav="product" data-sub="Shirts">Cotton Shirts</a>
+            <a href="#product" data-nav="product" data-sub="Knitwear">Knitwear &amp; Cardigans</a>
           </div>
         </div>
 
         <div>
-          <h4 class="footer-col-title">Kids</h4>
+          <h4 class="footer-col-title">Signature Items</h4>
           <div class="footer-col-list">
-            <a href="#kids" data-nav="kids" data-sub="Girls">Girls</a>
-            <a href="#kids" data-nav="kids" data-sub="Boys">Boys</a>
-          </div>
-          <h4 class="footer-col-title" style="margin-top:24px">Men</h4>
-          <div class="footer-col-list">
-            <a href="#men" data-nav="men" data-sub="Tops">Tops &amp; Jackets</a>
-            <a href="#men" data-nav="men" data-sub="Pants">Pants &amp; Denim</a>
+            <a href="#product" data-open-product="prod-101">Cesya Stripe Shirt</a>
+            <a href="#product" data-open-product="prod-102">Sheva Stripe Shirt</a>
+            <a href="#product" data-open-product="prod-103">Asha O Neck Knit</a>
+            <a href="#product" data-open-product="prod-104">Aluna Cardigan Knit</a>
+            <a href="#product" data-open-product="prod-105">Hyve Polka Peplum</a>
           </div>
         </div>
 
@@ -628,7 +666,7 @@
             <a href="#about" data-nav="about">Privacy Policy</a>
             <a href="#about" data-nav="about">Terms of Use</a>
           </div>
-          <h4 class="footer-col-title" style="margin-top:24px">Contact</h4>
+          <h4 class="footer-col-title" style="margin-top: 24px">Contact</h4>
           <div class="footer-col-list">
             <a href="mailto:hello@shopatakara.com">hello@shopatakara.com</a>
           </div>
@@ -637,7 +675,8 @@
     </div>
 
     <div class="footer-bottom">
-      Copyright &copy; <span id="yearNow">2026</span> Shop.at.akara. All rights reserved.
+      Copyright &copy; <span id="yearNow">2026</span> Shop.at.akara. All
+      rights reserved.
     </div>
   </footer>
 
@@ -648,7 +687,9 @@
     <div id="waPanel" class="wa-panel" role="dialog" aria-label="WhatsApp Admin Selector">
       <div class="wa-panel-head">
         <span>Chat Admin Shop.at.akara</span>
-        <button id="waCloseBtn" type="button" aria-label="Close">&times;</button>
+        <button id="waCloseBtn" type="button" aria-label="Close">
+          &times;
+        </button>
       </div>
       <div class="wa-panel-body">
         <label class="wa-option">
@@ -663,7 +704,9 @@
           <input type="radio" name="waTopic" value="Saya ingin tanya lokasi toko & info pengiriman" />
           <span>Tanya lokasi toko &amp; pengiriman</span>
         </label>
-        <button id="waNextBtn" class="wa-next-btn" type="button">Chat via WhatsApp &rarr;</button>
+        <button id="waNextBtn" class="wa-next-btn" type="button">
+          Chat via WhatsApp &rarr;
+        </button>
       </div>
     </div>
 
@@ -684,17 +727,35 @@
   <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping Bag">
     <div class="cart-header">
       <h3>Shopping Bag</h3>
-      <button id="closeCartBtn" type="button" style="font-size:24px" aria-label="Close bag">&times;</button>
+      <button id="closeCartBtn" type="button" style="font-size: 24px" aria-label="Close bag">
+        &times;
+      </button>
     </div>
     <div id="cartItems" class="cart-items"></div>
     <div class="cart-footer">
-      <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:14px;font-weight:700;">
+      <div style="
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+            font-weight: 700;
+          ">
         <span>Total Belanja</span>
         <span id="cartTotalSummary">0 Pcs</span>
       </div>
-      <button id="cartWhatsappBtn" class="cart-checkout-btn" type="button">Checkout via WhatsApp</button>
+      <button id="cartWhatsappBtn" class="cart-checkout-btn" type="button">
+        Checkout via WhatsApp
+      </button>
     </div>
   </aside>
+
+  <!-- =======================================================================
+       PRODUCT DETAIL MODAL (Color Selection & Detail Info)
+       ======================================================================= -->
+  <div id="productModalBackdrop" class="product-modal-backdrop" aria-hidden="true"></div>
+  <div id="productModal" class="product-modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle" aria-hidden="true">
+    <div id="productModalContent" class="product-modal-dialog"></div>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 

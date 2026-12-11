@@ -10,229 +10,123 @@ const BRAND_CONFIG = {
 };
 
 const PRODUCTS = [
-  // --- WOMEN COLLECTION (Featured & New Arrivals) ---
+  // --- 5 CURATED SIGNATURE PRODUCTS ---
   {
     id: 'prod-101',
     sku: 'AKR-01',
     name: 'Cesya Stripe Embroidery Shirt Cotton',
-    category: 'women',
-    subCategory: 'Tops',
-    section: 'tops',
+    category: 'product',
+    subCategory: 'Shirts',
+    section: 'shirts',
     price: 179000,
     badgeLabel: 'New Arrival',
     sizeLabel: 'LD 124 • P 74',
     material: 'Cotton Embroidery',
+    description:
+      'Kemeja stripe dengan detail bordir motif floral yang artistik di bagian depan. Dibuat dari bahan cotton yang adem, nyaman, dan menyerap keringat, cocok dipakai seharian. Potongan longgar membuat tampilan santai tapi tetap rapi, bisa dipakai untuk kerja, kuliah, maupun hangout.',
     soldOut: false,
     colors: [
-      { name: 'White Khaki', hex: '#DFCEAF' },
-      { name: 'White Black', hex: '#2B2C30' },
-      { name: 'White Blue', hex: '#385A8C' }
+      { name: 'White Khaki', hex: '#DFCEAF', photo: null },
+      { name: 'White Black', hex: '#2B2C30', photo: null },
+      { name: 'White Blue', hex: '#385A8C', photo: null }
     ],
     photoFront: 'assets/products/botanical-stripe-shirt.jpg',
-    photoHover: null
+    photoCollection: 'assets/collections/CESYA STRIPE EMBROIDERY SHIRT COTTON.jpeg',
+    photoHover: 'assets/collections/CESYA STRIPE EMBROIDERY SHIRT COTTON.jpeg'
   },
   {
     id: 'prod-102',
     sku: 'AKR-02',
     name: 'Sheva Stripe Shirt Cotton',
-    category: 'women',
-    subCategory: 'Tops',
-    section: 'tops',
+    category: 'product',
+    subCategory: 'Shirts',
+    section: 'shirts',
     price: 129000,
     badgeLabel: 'Best Seller',
     sizeLabel: 'LD 120–128 • P 58',
     material: 'Soft Cotton Stripe',
+    description:
+      'Kemeja stripe simpel dan timeless yang wajib ada di lemari. Berbahan cotton yang lembut dan adem, dengan model oversize yang jatuh dan nyaman di badan. Mudah dipadukan dengan celana jeans, rok, maupun dipakai sebagai outer.',
     soldOut: false,
     colors: [
-      { name: 'Black', hex: '#232326' },
-      { name: 'Grey', hex: '#9A9EA4' },
-      { name: 'Blue', hex: '#7A99BD' },
-      { name: 'Cream', hex: '#D6E2D8' }
+      { name: 'Black', hex: '#232326', photo: null },
+      { name: 'Grey', hex: '#9A9EA4', photo: null },
+      { name: 'Blue', hex: '#7A99BD', photo: null },
+      { name: 'Cream', hex: '#D6E2D8', photo: null }
     ],
     photoFront: 'assets/products/classic-stripe-shirt.jpg',
-    photoHover: null
+    photoCollection: 'assets/collections/SHEVA STRIPE SHIRT COTTON.jpeg',
+    photoHover: 'assets/collections/SHEVA STRIPE SHIRT COTTON.jpeg'
   },
   {
     id: 'prod-103',
     sku: 'AKR-03',
     name: 'Asha Stripe O Neck Top Knit',
-    category: 'women',
-    subCategory: 'Tops',
-    section: 'tops',
+    category: 'product',
+    subCategory: 'Knitwear',
+    section: 'knitwear',
     price: 144000,
     badgeLabel: 'Ready Stock',
     sizeLabel: 'LD 110–160 • P 60',
     material: 'Premium Knit',
+    description:
+      'Atasan rajut dengan motif stripe warna-warni yang playful dan stylish. Memakai kerah bulat (o-neck) yang simpel, dengan bahan knit yang lembut, tidak gatal, dan nyaman dipakai. Cocok untuk tampilan casual sehari-hari dan mudah dipadukan dengan bawahan apa saja.',
     soldOut: false,
     colors: [
-      { name: 'Black Cream Blue', hex: '#1B222C' },
-      { name: 'Grey Cream Black', hex: '#9B9CA2' },
-      { name: 'Espresso Cream Pink', hex: '#4B282C' }
+      { name: 'Black Cream Blue', hex: '#1B222C', photo: null },
+      { name: 'Grey Cream Black', hex: '#9B9CA2', photo: null },
+      { name: 'Espresso Cream Pink', hex: '#4B282C', photo: null }
     ],
     photoFront: 'assets/products/striped-knit-sweater.jpg',
-    photoHover: null
+    photoCollection: 'assets/collections/ASHA STRIPE O NECK TOP KNIT.jpeg',
+    photoHover: 'assets/collections/ASHA STRIPE O NECK TOP KNIT.jpeg'
   },
   {
     id: 'prod-104',
     sku: 'AKR-04',
     name: 'Aluna Cardigan Knit',
-    category: 'women',
-    subCategory: 'Outers',
-    section: 'tops',
+    category: 'product',
+    subCategory: 'Knitwear',
+    section: 'knitwear',
     price: 172000,
     badgeLabel: 'New Arrival',
     sizeLabel: 'LD 100–140 • P 58',
     material: 'Embellished Knit',
+    description:
+      'Cardigan rajut manis dengan aksesori payet berkilau di bagian dada yang memberi kesan feminin dan elegan. Bahan knit lembut dan stretchy, nyaman dipakai dan tidak mudah melar. Bisa dipakai sebagai outer atau atasan, cocok untuk ke kantor, acara santai, hingga dinner.',
     soldOut: false,
     colors: [
-      { name: 'Pink', hex: '#D8978A' },
-      { name: 'Blue', hex: '#98ACC5' },
-      { name: 'BW', hex: '#F3EEE0' },
-      { name: 'Dark Grey', hex: '#292B30' }
+      { name: 'Pink', hex: '#D8978A', photo: null },
+      { name: 'Blue', hex: '#98ACC5', photo: null },
+      { name: 'BW', hex: '#F3EEE0', photo: null },
+      { name: 'Dark Grey', hex: '#292B30', photo: null }
     ],
     photoFront: 'assets/products/sequin-knit-cardigan.jpg',
-    photoHover: null
+    photoCollection: 'assets/collections/Aluna Cardigan Knit.jpeg',
+    photoHover: 'assets/collections/Aluna Cardigan Knit.jpeg'
   },
   {
     id: 'prod-105',
     sku: 'AKR-05',
     name: 'Hyve Polka Peplum Knit',
-    category: 'women',
-    subCategory: 'Outers',
-    section: 'tops',
+    category: 'product',
+    subCategory: 'Knitwear',
+    section: 'knitwear',
     price: 168000,
     badgeLabel: 'Best Seller',
     sizeLabel: 'LD 86–120 • P 57',
     material: 'Soft Knit',
+    description:
+      'Atasan rajut motif polkadot dengan list kontras di bagian kerah dan ujung lengan. Model peplum memberikan siluet yang manis dan feminin. Bahan knit halus, ringan, dan nyaman, dengan kancing depan yang membuat tampilan makin rapi dan classy.',
     soldOut: false,
     colors: [
-      { name: 'Gray Black', hex: '#888B91' },
-      { name: 'Espresso Blue', hex: '#543834' },
-      { name: 'Black Cream', hex: '#171719' }
+      { name: 'Gray Black', hex: '#888B91', photo: null },
+      { name: 'Espresso Blue', hex: '#543834', photo: null },
+      { name: 'Black Cream', hex: '#171719', photo: null }
     ],
     photoFront: 'assets/products/polka-dot-cardigan.jpg',
-    photoHover: null
-  },
-  {
-    id: 'prod-106',
-    sku: 'AKR-06',
-    name: 'Pastel Cable Knit Kids Cardigan',
-    category: 'kids',
-    subCategory: 'Girls',
-    section: 'tops',
-    price: null,
-    badgeLabel: 'Ready Stock',
-    sizeLabel: 'Mix Size (S–L)',
-    material: 'Cable Knit',
-    soldOut: false,
-    colors: [
-      { name: 'Sage Grey', hex: '#9DA39D' },
-      { name: 'Dusty Rose', hex: '#C7A9A7' }
-    ],
-    photoFront: 'assets/products/kids-knit-cardigan.png',
-    photoHover: null
-  },
-  {
-    id: 'prod-107',
-    sku: 'AKR-07',
-    name: 'Leather Collar Boxy Work Jacket',
-    category: 'men',
-    subCategory: 'Tops',
-    section: 'tops',
-    price: null,
-    badgeLabel: 'Ready Stock',
-    sizeLabel: 'All Size',
-    material: 'Cotton Canvas',
-    soldOut: false,
-    colors: [
-      { name: 'Cream', hex: '#E5DDD0' },
-      { name: 'Charcoal', hex: '#3B3C3E' },
-      { name: 'Dark Grey', hex: '#565552' }
-    ],
-    photoFront: 'assets/products/leather-collar-work-jacket.png',
-    photoHover: null
-  },
-  {
-    id: 'prod-108',
-    sku: 'AKR-08',
-    name: 'Men UV Zip Hoodie Jacket',
-    category: 'men',
-    subCategory: 'Tops',
-    section: 'tops',
-    price: null,
-    badgeLabel: 'Ready Stock',
-    sizeLabel: 'All Size',
-    material: 'UV Light Fabric',
-    soldOut: false,
-    colors: [
-      { name: 'Charcoal', hex: '#4B4E52' },
-      { name: 'Sage Mist', hex: '#BCCAC8' }
-    ],
-    photoFront: 'assets/products/men-uv-hoodie-jacket.png',
-    photoHover: null
-  },
-  {
-    id: 'prod-109',
-    sku: 'AKR-09',
-    name: 'Washed Cotton Long Sleeve Tee',
-    category: 'men',
-    subCategory: 'Tops',
-    section: 'tops',
-    price: null,
-    badgeLabel: 'Ready Stock',
-    sizeLabel: 'M–XL',
-    material: 'Combed Cotton',
-    soldOut: false,
-    colors: [
-      { name: 'Black', hex: '#1C1D20' },
-      { name: 'Slate Blue', hex: '#394D65' },
-      { name: 'Burgundy', hex: '#471C21' }
-    ],
-    photoFront: 'assets/products/men-long-sleeve-cotton.png',
-    photoHover: null
-  },
-
-  // --- BOTTOMS & CURATED OUTERS ---
-  {
-    id: 'prod-203',
-    sku: 'AKR-10',
-    name: 'Men Barrel Denim Pants',
-    category: 'men',
-    subCategory: 'Pants',
-    section: 'trousers',
-    price: null,
-    badgeLabel: 'Ready Stock',
-    sizeLabel: 'Size 29–32',
-    material: 'Denim Twill',
-    soldOut: false,
-    colors: [
-      { name: 'Black', hex: '#1B1C20' },
-      { name: 'Dark Indigo', hex: '#233144' },
-      { name: 'Off White', hex: '#EDEAE0' }
-    ],
-    photoFront: 'assets/products/men-barrel-denim-pants.png',
-    photoHover: null
-  },
-  {
-    id: 'prod-204',
-    sku: 'AKR-11',
-    name: 'Boys Cotton Short Pants',
-    category: 'kids',
-    subCategory: 'Boys',
-    section: 'trousers',
-    price: null,
-    badgeLabel: 'Ready Stock',
-    sizeLabel: 'Size 110–150',
-    material: 'Soft Cotton',
-    soldOut: false,
-    colors: [
-      { name: 'Black', hex: '#1D1E22' },
-      { name: 'Cobalt Blue', hex: '#3353A4' },
-      { name: 'Orange', hex: '#EB7D42' },
-      { name: 'Yellow', hex: '#EED258' }
-    ],
-    photoFront: 'assets/products/boys-cotton-short-pants.png',
-    photoHover: null
+    photoCollection: 'assets/collections/Hyve Polka Peplum.jpeg',
+    photoHover: 'assets/collections/Hyve Polka Peplum.jpeg'
   }
 ];
 
@@ -252,20 +146,37 @@ const STORES = [
 const ARTICLES = [
   {
     tag: 'STYLE GUIDE',
-    title: 'Mix & Match Cesya & Sheva Stripe Shirt untuk Gaya Kerja dan Kasual',
-    excerpt: 'Inspirasi memadukan kemeja katun garis dengan celana bahan maupun denim untuk tampilan effortless seharian.',
-    photo: 'assets/products/botanical-stripe-shirt.jpg'
+    productId: 'prod-101',
+    title: 'CESYA STRIPE EMBROIDERY SHIRT COTTON',
+    excerpt: 'Kemeja stripe dengan detail bordir motif floral yang artistik di bagian depan. Dibuat dari bahan cotton yang adem, nyaman, dan menyerap keringat, cocok dipakai seharian. Potongan longgar membuat tampilan santai tapi tetap rapi, bisa dipakai untuk kerja, kuliah, maupun hangout.',
+    photo: 'assets/collections/CESYA STRIPE EMBROIDERY SHIRT COTTON.jpeg'
   },
   {
     tag: 'NEW DROP',
-    title: 'Aluna Cardigan Knit & Hyve Polka Peplum: Koleksi Rajut Lembut Shop.at.akara',
-    excerpt: 'Kenali detail bahan knit yang nyaman dipakai di cuaca tropis sekaligus memberi kesan rapi dan feminin.',
-    photo: 'assets/products/sequin-knit-cardigan.jpg'
+    productId: 'prod-104',
+    title: 'Aluna Cardigan Knit',
+    excerpt: 'Cardigan rajut manis dengan aksesori payet berkilau di bagian dada yang memberi kesan feminin dan elegan. Bahan knit lembut dan stretchy, nyaman dipakai dan tidak mudah melar. Bisa dipakai sebagai outer atau atasan, cocok untuk ke kantor, acara santai, hingga dinner.',
+    photo: 'assets/collections/Aluna Cardigan Knit.jpeg'
   },
   {
-    tag: 'CARE TIPS',
-    title: 'Cara Merawat Baju Rajut & Bordir Katun agar Awet dan Tidak Mudah Melar',
-    excerpt: 'Tips sederhana mencuci, menjemur, dan menyimpan koleksi rajut serta kemeja bordir favorit Anda.',
-    photo: 'assets/products/polka-dot-cardigan.jpg'
+    tag: 'BEST SELLER',
+    productId: 'prod-105',
+    title: 'Hyve Polka Peplum',
+    excerpt: 'Atasan rajut motif polkadot dengan list kontras di bagian kerah dan ujung lengan. Model peplum memberikan siluet yang manis dan feminin. Bahan knit halus, ringan, dan nyaman, dengan kancing depan yang membuat tampilan makin rapi dan classy.',
+    photo: 'assets/collections/Hyve Polka Peplum.jpeg'
+  },
+  {
+    tag: 'KNIT EDIT',
+    productId: 'prod-103',
+    title: 'ASHA STRIPE O NECK TOP KNIT',
+    excerpt: 'Atasan rajut dengan motif stripe warna-warni yang playful dan stylish. Memakai kerah bulat (o neck) yang simpel, dengan bahan knit yang lembut, tidak gatal, dan nyaman dipakai. Cocok untuk tampilan casual sehari-hari dan mudah dipadukan dengan bawahan apa saja.',
+    photo: 'assets/collections/ASHA STRIPE O NECK TOP KNIT.jpeg'
+  },
+  {
+    tag: 'DAILY CLASSIC',
+    productId: 'prod-102',
+    title: 'SHEVA STRIPE SHIRT COTTON',
+    excerpt: 'Kemeja stripe simpel dan timeless yang wajib ada di lemari. Berbahan cotton yang lembut dan adem, dengan model oversize yang jatuh dan nyaman di badan. Mudah dipadukan dengan celana jeans, rok, maupun dipakai sebagai outer.',
+    photo: 'assets/collections/SHEVA STRIPE SHIRT COTTON.jpeg'
   }
 ];

@@ -10,7 +10,11 @@
     cardQuantities: {}, // productId -> number of seri/units
     cardColors: {},     // productId -> selected color name
     currentView: 'home',
-    currentSubFilter: 'All'
+    currentSubFilter: 'All',
+    modalProductId: null,
+    modalColor: '',
+    modalQty: 1,
+    modalPhotoMode: 'front'
   };
 
   // DOM refs
@@ -38,6 +42,9 @@
   const waNextBtn = document.getElementById('waNextBtn');
 
   const toastEl = document.getElementById('toast');
+  const productModalBackdrop = document.getElementById('productModalBackdrop');
+  const productModal = document.getElementById('productModal');
+  const productModalContent = document.getElementById('productModalContent');
   let toastTimer = null;
 
   // ==========================================================================
@@ -138,20 +145,8 @@
   updateUniqueCarousel(0);
 
   // ==========================================================================
-  // 3. Product Card Renderer (Matches Pinkdose Wholesale Card)
+  // 3. Product Card Renderer
   // ==========================================================================
-  function getThemeClass(product) {
-    if (product.category === 'men') return 'product-card--men';
-    if (product.category === 'kids' && product.subCategory === 'Boys') return 'product-card--boys';
-    return '';
-  }
-
-  function getPlaceholderVariant(product) {
-    if (product.category === 'men') return 'photo-placeholder--navy';
-    if (product.category === 'kids' && product.subCategory === 'Boys') return 'photo-placeholder--boys';
-    return '';
-  }
-
   function formatRupiah(num) {
     return 'Rp ' + Number(num).toLocaleString('id-ID');
   }
@@ -166,7 +161,7 @@
 
     const frontMedia = product.photoFront
       ? `<img src="${escapeHtml(product.photoFront)}" alt="${escapeHtml(product.name)}" style="width:100%;height:100%;object-fit:cover;" />`
-      : `<div class="photo-placeholder ${getPlaceholderVariant(product)}">
+      : `<div class="photo-placeholder">
            <div class="placeholder-label">Foto Produk<br/>4:5</div>
            <div class="placeholder-sub">#${escapeHtml(product.sku)}</div>
          </div>`;
@@ -204,8 +199,8 @@
     const quickAddLabel = product.soldOut ? 'SOLD OUT' : 'ADD TO BAG &rarr;';
 
     return `
-      <article class="product-card ${getThemeClass(product)}" data-product-id="${product.id}">
-        <div class="product-media ${mediaClass}">
+      <article class="product-card" data-product-id="${product.id}">
+        <div class="product-media ${mediaClass}" data-open-product="${product.id}">
           <div class="product-img-primary">${frontMedia}</div>
           ${hoverMedia ? `<div class="product-img-secondary">${hoverMedia}</div>` : ''}
 
@@ -241,10 +236,13 @@
         </div>
 
         <div class="product-info">
-          <div class="product-name">${escapeHtml(product.name)}</div>
+          <div class="product-name" data-open-product="${product.id}">${escapeHtml(product.name)}</div>
           <div class="product-sku">${escapeHtml(product.sizeLabel)}${product.material ? ` &bull; ${escapeHtml(product.material)}` : ''}</div>
           ${priceHtml}
           ${swatchesHtml}
+          <button type="button" class="product-detail-trigger" data-open-product="${product.id}">
+            Lihat Detail &amp; Pilih Warna &rarr;
+          </button>
         </div>
       </article>
     `;
@@ -252,16 +250,215 @@
 
   function renderCarousel(trackId, list) {
     const track = document.getElementById(trackId);
+    if (!track) return;
     track.innerHTML = list.map((p) => `<div class="carousel-item">${buildProductCardHtml(p)}</div>`).join('');
   }
 
   function refreshAllProductViews() {
-    renderCarousel('topsTrack', PRODUCTS.filter((p) => p.section === 'tops'));
-    renderCarousel('trousersTrack', PRODUCTS.filter((p) => p.section === 'trousers'));
-    if (state.currentView !== 'home' && ['women', 'men', 'kids', 'search'].includes(state.currentView)) {
+    renderCarousel('topsTrack', PRODUCTS);
+    renderCarousel('trousersTrack', PRODUCTS.filter((p) => p.section === 'knitwear'));
+    if (state.currentView !== 'home' && ['product', 'search'].includes(state.currentView)) {
       renderCatalogSubpage(state.currentView, state.currentSubFilter, searchInput.value.trim());
     }
   }
+
+  // ==========================================================================
+  // 3b. Product Detail Modal (Pilih Warna & Detail Produk)
+  // ==========================================================================
+  function renderProductModal() {
+    const prod = PRODUCTS.find((p) => p.id === state.modalProductId);
+    if (!prod) return;
+
+    const colors = prod.colors || [];
+    const selectedColorObj = colors.find((c) => c.name === state.modalColor) || colors[0] || null;
+    const selectedColorName = selectedColorObj ? selectedColorObj.name : '';
+    const hasCollectionPhoto = Boolean(prod.photoCollection);
+
+    let mainImageSrc = prod.photoFront;
+    if (selectedColorObj && selectedColorObj.photo) {
+      mainImageSrc = selectedColorObj.photo;
+    } else if (state.modalPhotoMode === 'collection' && hasCollectionPhoto) {
+      mainImageSrc = prod.photoCollection;
+    }
+
+    const colorNoteText = selectedColorObj && selectedColorObj.photo
+      ? `Menampilkan varian warna ${escapeHtml(selectedColorName)}.`
+      : `Warna dipilih: <strong>${escapeHtml(selectedColorName)}</strong> &bull; Foto model khusus warna ini menyusul.`;
+
+    const thumbsHtml = hasCollectionPhoto
+      ? `<div class="product-modal-thumbs">
+           <button type="button" class="product-modal-thumb ${state.modalPhotoMode === 'front' ? 'active' : ''}" data-modal-photo="front">
+             <img src="${escapeHtml(prod.photoFront)}" alt="${escapeHtml(prod.name)}" />
+             <span class="product-modal-thumb-label">Foto Produk</span>
+           </button>
+           <button type="button" class="product-modal-thumb ${state.modalPhotoMode === 'collection' ? 'active' : ''}" data-modal-photo="collection">
+             <img src="${escapeHtml(prod.photoCollection)}" alt="${escapeHtml(prod.name)} Semua Warna" />
+             <span class="product-modal-thumb-label">Foto Koleksi Warna</span>
+           </button>
+         </div>`
+      : '';
+
+    const colorButtonsHtml = colors.length > 0
+      ? colors.map(
+          (c) => `<button type="button"
+                    class="color-option-btn ${selectedColorName === c.name ? 'selected' : ''}"
+                    data-modal-color="${escapeHtml(c.name)}">
+                    <span class="color-option-dot" style="background-color:${c.hex}"></span>
+                    <span>${escapeHtml(c.name)}</span>
+                  </button>`
+        ).join('')
+      : '<p style="font-size:13px;color:var(--text-muted);">Satu varian warna standar.</p>';
+
+    const priceDisplay = prod.price ? formatRupiah(prod.price) : 'Hubungi Admin via WhatsApp';
+
+    productModalContent.innerHTML = `
+      <button type="button" class="product-modal-close" id="closeProductModalBtn" aria-label="Tutup detail produk">&times;</button>
+      <div class="product-modal-grid">
+        <div class="product-modal-gallery">
+          <div class="product-modal-main-img">
+            <img src="${escapeHtml(mainImageSrc)}" alt="${escapeHtml(prod.name)}" />
+            ${selectedColorObj ? `
+              <div class="product-modal-color-banner">
+                <span class="product-modal-color-chip" style="background-color:${selectedColorObj.hex}"></span>
+                <span>${colorNoteText}</span>
+              </div>
+            ` : ''}
+          </div>
+          ${thumbsHtml}
+        </div>
+
+        <div class="product-modal-info">
+          <div class="product-modal-meta-top">
+            <span class="product-modal-sku">#${escapeHtml(prod.sku)}</span>
+            <span class="product-modal-badge">${escapeHtml(prod.badgeLabel || 'Ready Stock')}</span>
+          </div>
+          <h2 id="productModalTitle" class="product-modal-title">${escapeHtml(prod.name)}</h2>
+          <div class="product-modal-price">${priceDisplay}</div>
+
+          <div class="product-modal-specs">
+            <span class="product-modal-spec-pill">${escapeHtml(prod.sizeLabel)}</span>
+            ${prod.material ? `<span class="product-modal-spec-pill">Bahan: ${escapeHtml(prod.material)}</span>` : ''}
+            <span class="product-modal-spec-pill">${escapeHtml(prod.subCategory)}</span>
+          </div>
+
+          ${prod.description ? `<p class="product-modal-desc">${escapeHtml(prod.description)}</p>` : ''}
+
+          <div class="product-modal-section-label">
+            Pilih Warna: <span>${escapeHtml(selectedColorName || '-')}</span>
+          </div>
+          <div class="product-modal-colors">
+            ${colorButtonsHtml}
+          </div>
+          <div class="color-pending-note">
+            Foto model satuan untuk tiap varian warna akan segera menyusul. Anda dapat melihat referensi keseluruhan warna pada tab <strong>Foto Koleksi Warna</strong>.
+          </div>
+
+          <div class="product-modal-qty-row">
+            <span class="product-modal-section-label" style="margin-bottom:0;">Jumlah:</span>
+            <div class="product-modal-qty-box">
+              <button type="button" class="qty-circle-btn" data-modal-qty="-1" aria-label="Kurangi jumlah">&minus;</button>
+              <strong style="font-size:14px;min-width:48px;text-align:center;">${state.modalQty} pcs</strong>
+              <button type="button" class="qty-circle-btn" data-modal-qty="1" aria-label="Tambah jumlah">+</button>
+            </div>
+          </div>
+
+          <div class="product-modal-actions">
+            <button type="button" class="modal-btn-primary" id="modalAddToBagBtn" ${prod.soldOut ? 'disabled' : ''}>
+              ${prod.soldOut ? 'Sold Out' : 'Add To Bag'}
+            </button>
+            <button type="button" class="modal-btn-outline" id="modalWaOrderBtn">
+              Order via WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function openProductModal(productId) {
+    const prod = PRODUCTS.find((p) => p.id === productId);
+    if (!prod) return;
+
+    state.modalProductId = prod.id;
+    state.modalColor = state.cardColors[prod.id] || (prod.colors && prod.colors[0] ? prod.colors[0].name : '');
+    state.modalQty = state.cardQuantities[prod.id] || 1;
+    state.modalPhotoMode = 'front';
+
+    renderProductModal();
+    productModalBackdrop.classList.add('open');
+    productModal.classList.add('open');
+    productModalBackdrop.setAttribute('aria-hidden', 'false');
+    productModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProductModal() {
+    productModalBackdrop.classList.remove('open');
+    productModal.classList.remove('open');
+    productModalBackdrop.setAttribute('aria-hidden', 'true');
+    productModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  productModalBackdrop.addEventListener('click', closeProductModal);
+  productModal.addEventListener('click', (e) => {
+    if (e.target === productModal) {
+      closeProductModal();
+      return;
+    }
+    if (e.target.closest('#closeProductModalBtn')) {
+      closeProductModal();
+      return;
+    }
+    const colorBtn = e.target.closest('[data-modal-color]');
+    if (colorBtn) {
+      state.modalColor = colorBtn.dataset.modalColor;
+      if (state.modalProductId) {
+        state.cardColors[state.modalProductId] = state.modalColor;
+        refreshAllProductViews();
+      }
+      renderProductModal();
+      return;
+    }
+    const photoBtn = e.target.closest('[data-modal-photo]');
+    if (photoBtn) {
+      state.modalPhotoMode = photoBtn.dataset.modalPhoto;
+      renderProductModal();
+      return;
+    }
+    const qtyBtn = e.target.closest('[data-modal-qty]');
+    if (qtyBtn) {
+      state.modalQty = Math.max(1, state.modalQty + Number(qtyBtn.dataset.modalQty));
+      if (state.modalProductId) {
+        state.cardQuantities[state.modalProductId] = state.modalQty;
+        refreshAllProductViews();
+      }
+      renderProductModal();
+      return;
+    }
+    if (e.target.closest('#modalAddToBagBtn')) {
+      const prod = PRODUCTS.find((p) => p.id === state.modalProductId);
+      if (!prod || prod.soldOut) return;
+      addToCart(prod, state.modalQty, state.modalColor || null);
+      closeProductModal();
+      return;
+    }
+    if (e.target.closest('#modalWaOrderBtn')) {
+      const prod = PRODUCTS.find((p) => p.id === state.modalProductId);
+      if (!prod) return;
+      const colorText = state.modalColor ? `, Warna: ${state.modalColor}` : '';
+      const msg = encodeURIComponent(
+        `Halo admin ${BRAND_CONFIG.brandName}, saya tertarik dengan produk ${prod.name} (${prod.sizeLabel}${colorText}, Jumlah: ${state.modalQty} pcs). Apakah stoknya tersedia?`
+      );
+      window.open(`https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${msg}`, '_blank');
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && productModal.classList.contains('open')) {
+      closeProductModal();
+    }
+  });
 
   // Horizontal carousel arrow scrolling
   document.querySelectorAll('[data-carousel-prev], [data-carousel-next]').forEach((btn) => {
@@ -315,6 +512,13 @@
         const msg = encodeURIComponent(`Halo admin ${BRAND_CONFIG.brandName}, saya ingin tanya harga & stok untuk produk ${prod.name} (${prod.sizeLabel}).`);
         window.open(`https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${msg}`, '_blank');
       }
+      return;
+    }
+
+    const openProdBtn = e.target.closest('[data-open-product]');
+    if (openProdBtn) {
+      e.preventDefault();
+      openProductModal(openProdBtn.dataset.openProduct);
     }
   });
 
@@ -358,7 +562,7 @@
               <div class="cart-thumb">
                 ${p.photoFront
               ? `<img src="${escapeHtml(p.photoFront)}" alt="${escapeHtml(p.name)}" style="width:100%;height:100%;object-fit:cover;" />`
-              : `<div class="photo-placeholder ${getPlaceholderVariant(p)}" style="padding:4px">
+              : `<div class="photo-placeholder" style="padding:4px">
                          <div class="placeholder-label" style="font-size:9px">#${escapeHtml(p.sku)}</div>
                        </div>`
             }
@@ -368,12 +572,12 @@
                 <div style="font-size:12px;color:var(--text-muted)">
                   ${escapeHtml(p.sizeLabel)}${item.color ? ` &bull; Warna: ${escapeHtml(item.color)}` : ''}
                 </div>
-                <div style="font-size:12px;font-weight:700;color:var(--pink-primary);margin-top:2px;">${linePrice}</div>
+                <div style="font-size:12px;font-weight:700;color:var(--brown-primary);margin-top:2px;">${linePrice}</div>
                 <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
                   <button type="button" class="qty-circle-btn" data-cart-delta="-1" data-cart-idx="${idx}">&minus;</button>
                   <span style="font-size:12px;font-weight:700">${item.qty} pcs</span>
                   <button type="button" class="qty-circle-btn" data-cart-delta="1" data-cart-idx="${idx}">+</button>
-                  <button type="button" data-cart-remove="${idx}" style="margin-left:auto;font-size:12px;color:var(--pink-primary);text-decoration:underline">Hapus</button>
+                  <button type="button" data-cart-remove="${idx}" style="margin-left:auto;font-size:12px;color:var(--brown-primary);text-decoration:underline">Hapus</button>
                 </div>
               </div>
             </div>
@@ -451,7 +655,7 @@
           <a href="${escapeHtml(st.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="store-visit-link">VISIT &#8599;</a>
         </div>
         <div class="store-address">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex-shrink:0;margin-top:2px;color:var(--pink-primary)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex-shrink:0;margin-top:2px;color:var(--brown-primary)">
             <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"></path>
             <circle cx="12" cy="11" r="2.2"></circle>
           </svg>
@@ -463,42 +667,26 @@
   ).join('');
 
   // ==========================================================================
-  // 6. Navigation & Subpages (Women / Men / Kids / About / Articles / Search)
+  // 6. Navigation & Subpages (Product / About / Articles / Search)
   // ==========================================================================
   function renderCatalogSubpage(view, subFilter = 'All', query = '') {
     let filtered = PRODUCTS;
-    let title = 'ALL';
-    let accent = 'COLLECTION';
-    let headingExtra = '';
-    let pills = ['All'];
+    let title = 'OUR';
+    let accent = 'PRODUCTS';
+    let pills = ['All', 'Shirts', 'Knitwear'];
 
-    if (view === 'women') {
-      filtered = PRODUCTS.filter((p) => p.category === 'women');
-      title = 'WOMEN';
-      accent = 'COLLECTION';
-      pills = ['All', 'Tops', 'Outers'];
-    } else if (view === 'men') {
-      filtered = PRODUCTS.filter((p) => p.category === 'men');
-      title = 'MEN';
-      accent = 'COLLECTION';
-      headingExtra = 'section-heading--men';
-      pills = ['All', 'Tops', 'Pants'];
-    } else if (view === 'kids') {
-      filtered = PRODUCTS.filter((p) => p.category === 'kids');
-      title = 'KIDS';
-      accent = 'COLLECTION';
-      headingExtra = 'section-heading--boys';
-      pills = ['All', 'Girls', 'Boys'];
-    } else if (view === 'search') {
+    if (view === 'search') {
       const q = query.toLowerCase();
       filtered = PRODUCTS.filter(
         (p) =>
           p.name.toLowerCase().includes(q) ||
           p.sku.toLowerCase().includes(q) ||
-          p.subCategory.toLowerCase().includes(q)
+          p.subCategory.toLowerCase().includes(q) ||
+          (p.material && p.material.toLowerCase().includes(q))
       );
       title = 'SEARCH';
       accent = `"${escapeHtml(query || 'ALL')}"`;
+      pills = ['All'];
     }
 
     if (subFilter !== 'All') {
@@ -522,7 +710,10 @@
         : `<p style="text-align:center;color:var(--text-muted);padding:48px 0;">Tidak ada produk yang cocok untuk filter ini.</p>`;
 
     subpageView.innerHTML = `
-      <h1 class="section-heading ${headingExtra}">${title} <strong>${accent}</strong></h1>
+      <h1 class="section-heading">${title} <strong>${accent}</strong></h1>
+      <p style="text-align:center;color:var(--text-muted);max-width:560px;margin:-24px auto 32px;font-size:14px;">
+        Klik produk untuk melihat detail lengkap dan memilih varian warna yang tersedia.
+      </p>
       ${pillsHtml}
       ${gridHtml}
     `;
@@ -536,29 +727,163 @@
   }
 
   function renderAboutSubpage() {
+    const galleryItems = [
+      {
+        productId: 'prod-101',
+        title: 'Cesya Stripe Embroidery Shirt',
+        meta: 'Cotton Embroidery • 3 Warna',
+        photo: 'assets/collections/CESYA STRIPE EMBROIDERY SHIRT COTTON.jpeg',
+        wide: true
+      },
+      {
+        productId: 'prod-104',
+        title: 'Aluna Cardigan Knit',
+        meta: 'Embellished Knit • 4 Warna',
+        photo: 'assets/collections/Aluna Cardigan Knit.jpeg',
+        wide: true
+      },
+      {
+        productId: 'prod-102',
+        title: 'Sheva Stripe Shirt Cotton',
+        meta: 'Soft Cotton Stripe • 4 Warna',
+        photo: 'assets/collections/SHEVA STRIPE SHIRT COTTON.jpeg',
+        wide: false
+      },
+      {
+        productId: 'prod-103',
+        title: 'Asha Stripe O Neck Top Knit',
+        meta: 'Premium Knit • 3 Warna',
+        photo: 'assets/collections/ASHA STRIPE O NECK TOP KNIT.jpeg',
+        wide: false
+      },
+      {
+        productId: 'prod-105',
+        title: 'Hyve Polka Peplum Knit',
+        meta: 'Soft Knit • 3 Warna',
+        photo: 'assets/collections/Hyve Polka Peplum.jpeg',
+        wide: false
+      }
+    ];
+
     subpageView.innerHTML = `
       <h1 class="section-heading">ABOUT <strong>SHOP.AT.AKARA</strong></h1>
-      <div class="about-grid">
-        <div style="aspect-ratio:4/5;border-radius:var(--radius-md);overflow:hidden;">
-          <img src="assets/products/classic-stripe-shirt.jpg" alt="Shop.at.akara Collection" style="width:100%;height:100%;object-fit:cover;" />
+
+      <div class="about-hero">
+        <div class="about-collage">
+          <div class="about-collage-main">
+            <img src="assets/collections/Aluna Cardigan Knit.jpeg" alt="Shop.at.akara Signature Knitwear" />
+          </div>
+          <div class="about-collage-float">
+            <img src="assets/collections/CESYA STRIPE EMBROIDERY SHIRT COTTON.jpeg" alt="Shop.at.akara Cotton Embroidery Shirt" />
+          </div>
         </div>
+
         <div>
-          <h2 style="font-family:var(--font-serif);font-size:34px;color:var(--pink-primary);margin-bottom:16px;">
+          <span class="about-eyebrow">Curated Boutique &bull; 5 Signature Pieces</span>
+          <h2 class="about-title">
             Fashion Harian yang Nyaman, Rapi, &amp; Mudah Dipadupadankan
           </h2>
-          <p style="color:var(--text-body);margin-bottom:16px;font-size:16px;">
-            <strong>Shop.at.akara</strong> menghadirkan pilihan kemeja katun, knitwear, dan outer bergaya modern yang nyaman dipakai sehari-hari dengan detail ukuran dan warna yang jelas.
+          <p style="color:var(--text-body);margin-bottom:14px;font-size:16px;line-height:1.7;">
+            <strong>Shop.at.akara</strong> berfokus pada kurasi terbatas hanya <strong>5 produk signature terbaik</strong>—mulai dari kemeja katun bordir hingga rajut lembut yang dirancang agar mudah dipadupadankan untuk kerja, kuliah, maupun hangout santai.
           </p>
-          <p style="color:var(--text-muted);margin-bottom:24px;font-size:15px;">
-            Anda dapat berbelanja satuan langsung melalui website.
+          <p style="color:var(--text-muted);font-size:15px;line-height:1.65;">
+            Kami memilih bahan yang adem dan nyaman di kulit, dengan detail ukuran (LD &amp; Panjang) serta pilihan warna yang jelas sehingga Anda bisa berbelanja dengan tenang langsung dari website maupun via WhatsApp.
           </p>
-          <button type="button" class="hero-btn" style="opacity:1;transform:none;background:var(--pink-primary);color:var(--bg-cream-alt);" id="aboutPartnerBtn">
-            CHAT ADMIN SHOP.AT.AKARA
-          </button>
+
+          <div class="about-stats-row">
+            <div>
+              <div class="about-stat-val">5</div>
+              <div class="about-stat-label">Produk Terkurasi</div>
+            </div>
+            <div>
+              <div class="about-stat-val">17</div>
+              <div class="about-stat-label">Pilihan Warna</div>
+            </div>
+            <div>
+              <div class="about-stat-val">100%</div>
+              <div class="about-stat-label">Quality Checked</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="#product" class="hero-btn" data-nav="product" style="opacity:1;transform:none;margin-top:0;background:var(--brown-primary);color:var(--bg-cream-alt);">
+              LIHAT 5 PRODUK KAMI
+            </a>
+            <button type="button" class="modal-btn-outline" id="aboutPartnerBtn">
+              CHAT ADMIN
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-values-grid">
+        <article class="about-value-card">
+          <div class="about-value-num">01</div>
+          <h3 class="about-value-title">Curated Five Philosophy</h3>
+          <p class="about-value-desc">
+            Daripada ratusan model acak, kami menghadirkan 5 siluet andalan yang sudah teruji nyaman, rapi, dan timeless.
+          </p>
+        </article>
+        <article class="about-value-card">
+          <div class="about-value-num">02</div>
+          <h3 class="about-value-title">Adem &amp; Nyaman Seharian</h3>
+          <p class="about-value-desc">
+            Setiap helai menggunakan katun pilihan dan rajut halus yang ringan, stretchy, dan tidak gatal saat dipakai.
+          </p>
+        </article>
+        <article class="about-value-card">
+          <div class="about-value-num">03</div>
+          <h3 class="about-value-title">Detail Ukuran Transparan</h3>
+          <p class="about-value-desc">
+            Informasi Lingkar Dada (LD), panjang baju, serta varian warna tertera jelas agar pas sesuai gaya Anda.
+          </p>
+        </article>
+      </div>
+
+      <section class="about-gallery-section" aria-label="Collection Lookbook">
+        <div class="about-gallery-head">
+          <h2>Our Collection <span>in Frame</span></h2>
+          <p>
+            Potret lengkap koleksi warna Shop.at.akara. Klik foto koleksi untuk langsung memilih warna dan detail produknya.
+          </p>
+        </div>
+
+        <div class="about-gallery-grid">
+          ${galleryItems.map((item) => `
+            <article class="about-gallery-card ${item.wide ? 'about-gallery-card--wide' : ''}" data-open-product="${item.productId}">
+              <div class="about-gallery-img">
+                <img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}" />
+              </div>
+              <div class="about-gallery-caption">
+                <div>
+                  <strong>${escapeHtml(item.title)}</strong>
+                  <span>${escapeHtml(item.meta)}</span>
+                </div>
+                <span class="about-gallery-pill">Pilih Warna &rarr;</span>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      </section>
+
+      <div class="about-cta-banner">
+        <div>
+          <h3>Temukan Warna Favoritmu Sekarang</h3>
+          <p>
+            Bingung memilih ukuran atau padu padan? Tim Shop.at.akara siap membantu rekomendasi model dan warna yang paling cocok untukmu.
+          </p>
+        </div>
+        <div class="about-cta-actions">
+          <a href="#product" class="about-cta-btn-light" data-nav="product">Belanja Sekarang</a>
+          <button type="button" class="about-cta-btn-ghost" id="aboutWaBannerBtn">Tanya via WhatsApp</button>
         </div>
       </div>
     `;
+
     document.getElementById('aboutPartnerBtn').addEventListener('click', () => {
+      waPanel.classList.add('open');
+    });
+    document.getElementById('aboutWaBannerBtn').addEventListener('click', () => {
       waPanel.classList.add('open');
     });
   }
@@ -569,12 +894,12 @@
       <div class="articles-grid">
         ${ARTICLES.map(
       (art) => `
-            <article class="article-card">
+            <article class="article-card" ${art.productId ? `data-open-product="${art.productId}" style="cursor:pointer;"` : ''}>
               <div class="article-img">
                 <img src="${escapeHtml(art.photo)}" alt="${escapeHtml(art.title)}" style="width:100%;height:100%;object-fit:cover;" />
               </div>
               <div class="article-body">
-                <span class="article-tag">${escapeHtml(art.tag)}</span>
+                <span class="article-tag">${escapeHtml(art.tag || 'STYLE GUIDE')}</span>
                 <h2 class="article-title">${escapeHtml(art.title)}</h2>
                 <p style="font-size:14px;color:var(--text-muted)">${escapeHtml(art.excerpt)}</p>
               </div>
