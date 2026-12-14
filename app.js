@@ -6,13 +6,15 @@
   const state = {
     heroIndex: 0,
     uniqueIndex: 0,
-    cart: [], // { productId, qty, color }
+    cart: [], // { productId, qty, color, size }
     cardQuantities: {}, // productId -> number of seri/units
     cardColors: {},     // productId -> selected color name
+    cardSizes: {},      // productId -> selected size
     currentView: 'home',
     currentSubFilter: 'All',
     modalProductId: null,
     modalColor: '',
+    modalSize: '',
     modalQty: 1,
     modalPhotoMode: 'front'
   };
@@ -155,12 +157,14 @@
     const qty = state.cardQuantities[product.id] || 1;
     const hasColors = product.colors && product.colors.length > 0;
     const selectedColor = state.cardColors[product.id] || (hasColors ? product.colors[0].name : '');
+    const selectedColorObj = hasColors ? product.colors.find((c) => c.name === selectedColor) || product.colors[0] : null;
+    const activeFrontPhoto = (selectedColorObj && selectedColorObj.photo) ? selectedColorObj.photo : product.photoFront;
 
-    const hasRealSinglePhoto = Boolean(product.photoFront && !product.photoHover);
+    const hasRealSinglePhoto = Boolean(activeFrontPhoto && !product.photoHover);
     const mediaClass = hasRealSinglePhoto ? 'product-media--single' : 'product-media--swap';
 
-    const frontMedia = product.photoFront
-      ? `<img src="${escapeHtml(product.photoFront)}" alt="${escapeHtml(product.name)}" style="width:100%;height:100%;object-fit:cover;" />`
+    const frontMedia = activeFrontPhoto
+      ? `<img src="${escapeHtml(activeFrontPhoto)}" alt="${escapeHtml(product.name)}${selectedColor ? ` - ${escapeHtml(selectedColor)}` : ''}" style="width:100%;height:100%;object-fit:cover;" />`
       : `<div class="photo-placeholder">
            <div class="placeholder-label">Foto Produk<br/>4:5</div>
            <div class="placeholder-sub">#${escapeHtml(product.sku)}</div>
@@ -273,23 +277,22 @@
     const selectedColorObj = colors.find((c) => c.name === state.modalColor) || colors[0] || null;
     const selectedColorName = selectedColorObj ? selectedColorObj.name : '';
     const hasCollectionPhoto = Boolean(prod.photoCollection);
+    const colorPhoto = (selectedColorObj && selectedColorObj.photo) ? selectedColorObj.photo : prod.photoFront;
 
-    let mainImageSrc = prod.photoFront;
-    if (selectedColorObj && selectedColorObj.photo) {
-      mainImageSrc = selectedColorObj.photo;
-    } else if (state.modalPhotoMode === 'collection' && hasCollectionPhoto) {
+    let mainImageSrc = colorPhoto;
+    if (state.modalPhotoMode === 'collection' && hasCollectionPhoto) {
       mainImageSrc = prod.photoCollection;
     }
 
     const colorNoteText = selectedColorObj && selectedColorObj.photo
-      ? `Menampilkan varian warna ${escapeHtml(selectedColorName)}.`
+      ? `Menampilkan model warna <strong>${escapeHtml(selectedColorName)}</strong>.`
       : `Warna dipilih: <strong>${escapeHtml(selectedColorName)}</strong> &bull; Foto model khusus warna ini menyusul.`;
 
     const thumbsHtml = hasCollectionPhoto
       ? `<div class="product-modal-thumbs">
-           <button type="button" class="product-modal-thumb ${state.modalPhotoMode === 'front' ? 'active' : ''}" data-modal-photo="front">
-             <img src="${escapeHtml(prod.photoFront)}" alt="${escapeHtml(prod.name)}" />
-             <span class="product-modal-thumb-label">Foto Produk</span>
+           <button type="button" class="product-modal-thumb ${state.modalPhotoMode !== 'collection' ? 'active' : ''}" data-modal-photo="front">
+             <img src="${escapeHtml(colorPhoto)}" alt="${escapeHtml(prod.name)}" />
+             <span class="product-modal-thumb-label">${selectedColorObj && selectedColorObj.photo ? `Model: ${escapeHtml(selectedColorName)}` : 'Foto Produk'}</span>
            </button>
            <button type="button" class="product-modal-thumb ${state.modalPhotoMode === 'collection' ? 'active' : ''}" data-modal-photo="collection">
              <img src="${escapeHtml(prod.photoCollection)}" alt="${escapeHtml(prod.name)} Semua Warna" />
@@ -300,14 +303,31 @@
 
     const colorButtonsHtml = colors.length > 0
       ? colors.map(
-          (c) => `<button type="button"
+        (c) => `<button type="button"
                     class="color-option-btn ${selectedColorName === c.name ? 'selected' : ''}"
                     data-modal-color="${escapeHtml(c.name)}">
                     <span class="color-option-dot" style="background-color:${c.hex}"></span>
                     <span>${escapeHtml(c.name)}</span>
                   </button>`
-        ).join('')
+      ).join('')
       : '<p style="font-size:13px;color:var(--text-muted);">Satu varian warna standar.</p>';
+
+    const sizes = prod.sizes || [];
+    const selectedSize = sizes.length > 0 ? (sizes.includes(state.modalSize) ? state.modalSize : sizes[0]) : '';
+    const sizeSelectorHtml = sizes.length > 0
+      ? `<div class="product-modal-section-label">
+           Pilih Ukuran: <span>${escapeHtml(selectedSize)}</span>
+         </div>
+         <div class="product-modal-colors" style="margin-bottom:18px;">
+           ${sizes.map(
+        (sz) => `<button type="button"
+                       class="color-option-btn ${selectedSize === sz ? 'selected' : ''}"
+                       data-modal-size="${escapeHtml(sz)}">
+                       <span>${escapeHtml(sz)}</span>
+                     </button>`
+      ).join('')}
+         </div>`
+      : '';
 
     const priceDisplay = prod.price ? formatRupiah(prod.price) : 'Hubungi Admin via WhatsApp';
 
@@ -343,15 +363,19 @@
 
           ${prod.description ? `<p class="product-modal-desc">${escapeHtml(prod.description)}</p>` : ''}
 
+          ${sizeSelectorHtml}
+
           <div class="product-modal-section-label">
             Pilih Warna: <span>${escapeHtml(selectedColorName || '-')}</span>
           </div>
-          <div class="product-modal-colors">
+          <div class="product-modal-colors" style="margin-bottom:18px;">
             ${colorButtonsHtml}
           </div>
-          <div class="color-pending-note">
-            Foto model satuan untuk tiap varian warna akan segera menyusul. Anda dapat melihat referensi keseluruhan warna pada tab <strong>Foto Koleksi Warna</strong>.
-          </div>
+          ${selectedColorObj && !selectedColorObj.photo ? `
+            <div class="color-pending-note">
+              Foto model khusus warna <strong>${escapeHtml(selectedColorName)}</strong> akan segera menyusul.${hasCollectionPhoto ? ' Anda dapat melihat referensi warna ini pada tab <strong>Foto Koleksi Warna</strong>.' : ''}
+            </div>
+          ` : ''}
 
           <div class="product-modal-qty-row">
             <span class="product-modal-section-label" style="margin-bottom:0;">Jumlah:</span>
@@ -381,6 +405,7 @@
 
     state.modalProductId = prod.id;
     state.modalColor = state.cardColors[prod.id] || (prod.colors && prod.colors[0] ? prod.colors[0].name : '');
+    state.modalSize = state.cardSizes[prod.id] || (prod.sizes && prod.sizes[0] ? prod.sizes[0] : '');
     state.modalQty = state.cardQuantities[prod.id] || 1;
     state.modalPhotoMode = 'front';
 
@@ -413,9 +438,19 @@
     const colorBtn = e.target.closest('[data-modal-color]');
     if (colorBtn) {
       state.modalColor = colorBtn.dataset.modalColor;
+      state.modalPhotoMode = 'front';
       if (state.modalProductId) {
         state.cardColors[state.modalProductId] = state.modalColor;
         refreshAllProductViews();
+      }
+      renderProductModal();
+      return;
+    }
+    const sizeBtn = e.target.closest('[data-modal-size]');
+    if (sizeBtn) {
+      state.modalSize = sizeBtn.dataset.modalSize;
+      if (state.modalProductId) {
+        state.cardSizes[state.modalProductId] = state.modalSize;
       }
       renderProductModal();
       return;
@@ -439,7 +474,7 @@
     if (e.target.closest('#modalAddToBagBtn')) {
       const prod = PRODUCTS.find((p) => p.id === state.modalProductId);
       if (!prod || prod.soldOut) return;
-      addToCart(prod, state.modalQty, state.modalColor || null);
+      addToCart(prod, state.modalQty, state.modalColor || null, state.modalSize || null);
       closeProductModal();
       return;
     }
@@ -447,8 +482,9 @@
       const prod = PRODUCTS.find((p) => p.id === state.modalProductId);
       if (!prod) return;
       const colorText = state.modalColor ? `, Warna: ${state.modalColor}` : '';
+      const sizeText = state.modalSize ? `Size: ${state.modalSize}` : prod.sizeLabel;
       const msg = encodeURIComponent(
-        `Halo admin ${BRAND_CONFIG.brandName}, saya tertarik dengan produk ${prod.name} (${prod.sizeLabel}${colorText}, Jumlah: ${state.modalQty} pcs). Apakah stoknya tersedia?`
+        `Halo admin ${BRAND_CONFIG.brandName}, saya tertarik dengan produk ${prod.name} (${sizeText}${colorText}, Jumlah: ${state.modalQty} pcs). Apakah stoknya tersedia?`
       );
       window.open(`https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${msg}`, '_blank');
     }
@@ -501,7 +537,8 @@
       }
       const qty = state.cardQuantities[id] || 1;
       const color = state.cardColors[id] || null;
-      addToCart(prod, qty, color);
+      const size = prod.sizes && prod.sizes.length > 0 ? (state.cardSizes[id] || prod.sizes[0]) : null;
+      addToCart(prod, qty, color, size);
       return;
     }
 
@@ -525,12 +562,14 @@
   // ==========================================================================
   // 4. Shopping Bag / Cart Drawer (E-Commerce Retail)
   // ==========================================================================
-  function addToCart(product, qty, color) {
-    const existing = state.cart.find((item) => item.productId === product.id && item.color === color);
+  function addToCart(product, qty, color, size = null) {
+    const existing = state.cart.find(
+      (item) => item.productId === product.id && item.color === color && (item.size || null) === size
+    );
     if (existing) {
       existing.qty += qty;
     } else {
-      state.cart.push({ productId: product.id, qty, color });
+      state.cart.push({ productId: product.id, qty, color, size });
     }
     renderCart();
     showToast(`${product.name} (${qty} pcs) masuk ke Shopping Bag`);
@@ -557,11 +596,13 @@
           if (p.price) totalPrice += p.price * item.qty;
           else hasUnpriced = true;
           const linePrice = p.price ? formatRupiah(p.price * item.qty) : 'Konfirmasi harga via WA';
+          const colorMatch = (p.colors || []).find((c) => c.name === item.color);
+          const thumbSrc = (colorMatch && colorMatch.photo) ? colorMatch.photo : p.photoFront;
           return `
             <div class="cart-row">
               <div class="cart-thumb">
-                ${p.photoFront
-              ? `<img src="${escapeHtml(p.photoFront)}" alt="${escapeHtml(p.name)}" style="width:100%;height:100%;object-fit:cover;" />`
+                ${thumbSrc
+              ? `<img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(p.name)}" style="width:100%;height:100%;object-fit:cover;" />`
               : `<div class="photo-placeholder" style="padding:4px">
                          <div class="placeholder-label" style="font-size:9px">#${escapeHtml(p.sku)}</div>
                        </div>`
@@ -570,7 +611,7 @@
               <div style="flex:1">
                 <div style="font-weight:700;font-size:14px">${escapeHtml(p.name)}</div>
                 <div style="font-size:12px;color:var(--text-muted)">
-                  ${escapeHtml(p.sizeLabel)}${item.color ? ` &bull; Warna: ${escapeHtml(item.color)}` : ''}
+                  ${escapeHtml(item.size ? `Size: ${item.size}` : p.sizeLabel)}${item.color ? ` &bull; Warna: ${escapeHtml(item.color)}` : ''}
                 </div>
                 <div style="font-size:12px;font-weight:700;color:var(--brown-primary);margin-top:2px;">${linePrice}</div>
                 <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
@@ -637,7 +678,8 @@
       const p = PRODUCTS.find((x) => x.id === item.productId);
       const subtotal = p.price ? formatRupiah(p.price * item.qty) : 'Konfirmasi harga';
       if (p.price) grandTotal += p.price * item.qty;
-      return `- ${p.name}${item.color ? ` (${item.color})` : ''}: ${item.qty} pcs — ${subtotal}`;
+      const details = [item.size ? `Size ${item.size}` : null, item.color || null].filter(Boolean).join(', ');
+      return `- ${p.name}${details ? ` (${details})` : ''}: ${item.qty} pcs — ${subtotal}`;
     });
     const totalLine = grandTotal > 0 ? `\n\nTotal: ${formatRupiah(grandTotal)}` : '';
     const text = encodeURIComponent(`Halo admin ${BRAND_CONFIG.brandName}, saya ingin order:\n${lines.join('\n')}${totalLine}`);
@@ -733,14 +775,14 @@
         title: 'Cesya Stripe Embroidery Shirt',
         meta: 'Cotton Embroidery • 3 Warna',
         photo: 'assets/collections/CESYA STRIPE EMBROIDERY SHIRT COTTON.jpeg',
-        wide: true
+        wide: false
       },
       {
         productId: 'prod-104',
         title: 'Aluna Cardigan Knit',
         meta: 'Embellished Knit • 4 Warna',
         photo: 'assets/collections/Aluna Cardigan Knit.jpeg',
-        wide: true
+        wide: false
       },
       {
         productId: 'prod-102',
@@ -762,6 +804,13 @@
         meta: 'Soft Knit • 3 Warna',
         photo: 'assets/collections/Hyve Polka Peplum.jpeg',
         wide: false
+      },
+      {
+        productId: 'prod-106',
+        title: 'Publix Leather Collar "Shirt"',
+        meta: 'M, L, XL • 2 Warna',
+        photo: 'assets/collections/publix leather collar.png',
+        wide: false
       }
     ];
 
@@ -779,24 +828,24 @@
         </div>
 
         <div>
-          <span class="about-eyebrow">Curated Boutique &bull; 5 Signature Pieces</span>
+          <span class="about-eyebrow">Curated Boutique &bull; 6 Signature Pieces</span>
           <h2 class="about-title">
             Fashion Harian yang Nyaman, Rapi, &amp; Mudah Dipadupadankan
           </h2>
           <p style="color:var(--text-body);margin-bottom:14px;font-size:16px;line-height:1.7;">
-            <strong>Shop.at.akara</strong> berfokus pada kurasi terbatas hanya <strong>5 produk signature terbaik</strong>—mulai dari kemeja katun bordir hingga rajut lembut yang dirancang agar mudah dipadupadankan untuk kerja, kuliah, maupun hangout santai.
+            <strong>Shop.at.akara</strong> berfokus pada kurasi terbatas hanya <strong>6 produk signature terbaik</strong>—mulai dari kemeja katun bordir, workwear shirt, hingga rajut lembut yang dirancang agar mudah dipadupadankan untuk kerja, kuliah, maupun hangout santai.
           </p>
           <p style="color:var(--text-muted);font-size:15px;line-height:1.65;">
-            Kami memilih bahan yang adem dan nyaman di kulit, dengan detail ukuran (LD &amp; Panjang) serta pilihan warna yang jelas sehingga Anda bisa berbelanja dengan tenang langsung dari website maupun via WhatsApp.
+            Kami memilih bahan yang adem dan nyaman di kulit, dengan detail ukuran serta pilihan warna yang jelas sehingga Anda bisa berbelanja dengan tenang langsung dari website maupun via WhatsApp.
           </p>
 
           <div class="about-stats-row">
             <div>
-              <div class="about-stat-val">5</div>
+              <div class="about-stat-val">6</div>
               <div class="about-stat-label">Produk Terkurasi</div>
             </div>
             <div>
-              <div class="about-stat-val">17</div>
+              <div class="about-stat-val">19</div>
               <div class="about-stat-label">Pilihan Warna</div>
             </div>
             <div>
@@ -807,7 +856,7 @@
 
           <div style="display:flex;flex-wrap:wrap;gap:12px;">
             <a href="#product" class="hero-btn" data-nav="product" style="opacity:1;transform:none;margin-top:0;background:var(--brown-primary);color:var(--bg-cream-alt);">
-              LIHAT 5 PRODUK KAMI
+              LIHAT 6 PRODUK KAMI
             </a>
             <button type="button" class="modal-btn-outline" id="aboutPartnerBtn">
               CHAT ADMIN
@@ -819,9 +868,9 @@
       <div class="about-values-grid">
         <article class="about-value-card">
           <div class="about-value-num">01</div>
-          <h3 class="about-value-title">Curated Five Philosophy</h3>
+          <h3 class="about-value-title">Curated Six Philosophy</h3>
           <p class="about-value-desc">
-            Daripada ratusan model acak, kami menghadirkan 5 siluet andalan yang sudah teruji nyaman, rapi, dan timeless.
+            Daripada ratusan model acak, kami menghadirkan 6 siluet andalan yang sudah teruji nyaman, rapi, dan timeless.
           </p>
         </article>
         <article class="about-value-card">

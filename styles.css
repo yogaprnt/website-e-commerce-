@@ -822,7 +822,7 @@ img {
 }
 
 /* ==========================================================================
-   Section 2: Explore Our Collection (4-Column Grid)
+   Section 2: Explore Our Collection (Horizontal Row Grid)
    ========================================================================== */
 .collection-section {
   padding: 33px 25px 33px 21px;
@@ -832,7 +832,13 @@ img {
 
 @media (min-width: 768px) {
   .collection-section {
-    padding: 54px 83px 66px;
+    padding: 54px 40px 66px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .collection-section {
+    padding: 54px 64px 66px;
   }
 }
 
@@ -845,14 +851,22 @@ img {
 @media (min-width: 768px) {
   .collection-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
+    gap: 24px;
   }
 }
 
 @media (min-width: 1024px) {
   .collection-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 30px;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .collection-grid {
+    gap: 24px;
   }
 }
 
@@ -918,7 +932,7 @@ img {
 
 @media (min-width: 768px) {
   .collection-eyebrow {
-    font-size: 14px;
+    font-size: 12px;
     line-height: 16px;
     margin-top: 14px;
   }
@@ -941,9 +955,16 @@ img {
 
 @media (min-width: 768px) {
   .collection-title {
-    font-size: 20px;
+    font-size: 17px;
+    line-height: 22px;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (min-width: 1440px) {
+  .collection-title {
+    font-size: 19px;
     line-height: 24px;
-    letter-spacing: 0.05em;
   }
 }
 
@@ -967,8 +988,8 @@ img {
 
 @media (min-width: 768px) {
   .collection-desc {
-    font-size: 16px;
-    line-height: 22px;
+    font-size: 14px;
+    line-height: 20px;
     margin-top: 8px;
   }
 }
