@@ -26,9 +26,9 @@ const PRODUCTS = [
       'Kemeja stripe dengan detail bordir motif floral yang artistik di bagian depan. Dibuat dari bahan cotton yang adem, nyaman, dan menyerap keringat, cocok dipakai seharian. Potongan longgar membuat tampilan santai tapi tetap rapi, bisa dipakai untuk kerja, kuliah, maupun hangout.',
     soldOut: false,
     colors: [
-      { name: 'White Khaki', hex: '#DFCEAF', photo: 'assets/Katalog-warna/Cesya cream.png' },
-      { name: 'White Black', hex: '#2B2C30', photo: 'assets/Katalog-warna/Cesya green.png' },
-      { name: 'White Blue', hex: '#385A8C', photo: 'assets/Katalog-warna/Cesya blue.png' }
+      { name: 'White Khaki', hex: '#DFCEAF', photo: 'assets/Katalog-warna/Cesya cream.jpg' },
+      { name: 'White Black', hex: '#2B2C30', photo: 'assets/Katalog-warna/Cesya green.jpg' },
+      { name: 'White Blue', hex: '#385A8C', photo: 'assets/Katalog-warna/Cesya blue.jpg' }
     ],
     photoFront: 'assets/products/botanical-stripe-shirt.jpg',
     photoCollection: 'assets/collections/CESYA STRIPE EMBROIDERY SHIRT COTTON.jpeg',
@@ -49,10 +49,10 @@ const PRODUCTS = [
       'Kemeja stripe simpel dan timeless yang wajib ada di lemari. Berbahan cotton yang lembut dan adem, dengan model oversize yang jatuh dan nyaman di badan. Mudah dipadukan dengan celana jeans, rok, maupun dipakai sebagai outer.',
     soldOut: false,
     colors: [
-      { name: 'Black', hex: '#232326', photo: 'assets/Katalog-warna/Sheva Taupe Stripe.png' },
-      { name: 'Grey', hex: '#9A9EA4', photo: 'assets/Katalog-warna/Sheva Grey Stripe.png' },
-      { name: 'Blue', hex: '#7A99BD', photo: 'assets/Katalog-warna/Sheva Blue Stripe.png' },
-      { name: 'Cream', hex: '#D6E2D8', photo: 'assets/Katalog-warna/Sheva Green.png' }
+      { name: 'Black', hex: '#232326', photo: 'assets/Katalog-warna/Sheva Taupe Stripe.jpg' },
+      { name: 'Grey', hex: '#9A9EA4', photo: 'assets/Katalog-warna/Sheva Grey Stripe.jpg' },
+      { name: 'Blue', hex: '#7A99BD', photo: 'assets/Katalog-warna/Sheva Blue Stripe.jpg' },
+      { name: 'Cream', hex: '#D6E2D8', photo: 'assets/Katalog-warna/Sheva Green.jpg' }
     ],
     photoFront: 'assets/products/classic-stripe-shirt.jpg',
     photoCollection: 'assets/collections/SHEVA STRIPE SHIRT COTTON.jpeg',
@@ -73,9 +73,9 @@ const PRODUCTS = [
       'Atasan rajut dengan motif stripe warna-warni yang playful dan stylish. Memakai kerah bulat (o-neck) yang simpel, dengan bahan knit yang lembut, tidak gatal, dan nyaman dipakai. Cocok untuk tampilan casual sehari-hari dan mudah dipadukan dengan bawahan apa saja.',
     soldOut: false,
     colors: [
-      { name: 'Black Cream Blue', hex: '#1B222C', photo: 'assets/Katalog-warna/ASHA STRIPE black.png' },
-      { name: 'Grey Cream Black', hex: '#9B9CA2', photo: 'assets/Katalog-warna/ASHA STRIPE grey.png' },
-      { name: 'Espresso Cream Pink', hex: '#4B282C', photo: 'assets/Katalog-warna/ASHA STRIPE  Cream Pink.png' }
+      { name: 'Black Cream Blue', hex: '#1B222C', photo: 'assets/Katalog-warna/ASHA STRIPE black.jpg' },
+      { name: 'Grey Cream Black', hex: '#9B9CA2', photo: 'assets/Katalog-warna/ASHA STRIPE grey.jpg' },
+      { name: 'Espresso Cream Pink', hex: '#4B282C', photo: 'assets/Katalog-warna/ASHA STRIPE  Cream Pink.jpg' }
     ],
     photoFront: 'assets/products/striped-knit-sweater.jpg',
     photoCollection: 'assets/collections/ASHA STRIPE O NECK TOP KNIT.jpeg',
@@ -96,10 +96,10 @@ const PRODUCTS = [
       'Cardigan rajut manis dengan aksesori payet berkilau di bagian dada yang memberi kesan feminin dan elegan. Bahan knit lembut dan stretchy, nyaman dipakai dan tidak mudah melar. Bisa dipakai sebagai outer atau atasan, cocok untuk ke kantor, acara santai, hingga dinner.',
     soldOut: false,
     colors: [
-      { name: 'Pink', hex: '#D8978A', photo: 'assets/Katalog-warna/Aluna cardigan pink.png' },
-      { name: 'Blue', hex: '#98ACC5', photo: 'assets/Katalog-warna/Aluna cardigan blue.png' },
-      { name: 'BW', hex: '#F3EEE0', photo: 'assets/Katalog-warna/Aluna cardigan cream.png' },
-      { name: 'Dark Grey', hex: '#292B30', photo: 'assets/Katalog-warna/Aluna cardigan hitam.png' }
+      { name: 'Pink', hex: '#D8978A', photo: 'assets/Katalog-warna/Aluna cardigan pink.jpg' },
+      { name: 'Blue', hex: '#98ACC5', photo: 'assets/Katalog-warna/Aluna cardigan blue.jpg' },
+      { name: 'BW', hex: '#F3EEE0', photo: 'assets/Katalog-warna/Aluna cardigan cream.jpg' },
+      { name: 'Dark Grey', hex: '#292B30', photo: 'assets/Katalog-warna/Aluna cardigan hitam.jpg' }
     ],
     photoFront: 'assets/products/sequin-knit-cardigan.jpg',
     photoCollection: 'assets/collections/Aluna Cardigan Knit.jpeg',
@@ -120,9 +120,9 @@ const PRODUCTS = [
       'Atasan rajut motif polkadot dengan list kontras di bagian kerah dan ujung lengan. Model peplum memberikan siluet yang manis dan feminin. Bahan knit halus, ringan, dan nyaman, dengan kancing depan yang membuat tampilan makin rapi dan classy.',
     soldOut: false,
     colors: [
-      { name: 'Gray Black', hex: '#888B91', photo: 'assets/Katalog-warna/Hyve Polka Grey.png' },
-      { name: 'Espresso Blue', hex: '#543834', photo: 'assets/Katalog-warna/Hyve Polka Coklat.png' },
-      { name: 'Black Cream', hex: '#171719', photo: 'assets/Katalog-warna/Hyve Polka Black.png' }
+      { name: 'Gray Black', hex: '#888B91', photo: 'assets/Katalog-warna/Hyve Polka Grey.jpg' },
+      { name: 'Espresso Blue', hex: '#543834', photo: 'assets/Katalog-warna/Hyve Polka Coklat.jpg' },
+      { name: 'Black Cream', hex: '#171719', photo: 'assets/Katalog-warna/Hyve Polka Black.jpg' }
     ],
     photoFront: 'assets/products/polka-dot-cardigan.jpg',
     photoCollection: 'assets/collections/Hyve Polka Peplum.jpeg',
@@ -145,11 +145,11 @@ const PRODUCTS = [
     soldOut: false,
     colors: [
       { name: 'Black', hex: '#232326', photo: 'assets/Katalog-warna/Publix Leather Collar blackShirt.png' },
-      { name: 'Cream', hex: '#E5DDD0', photo: 'assets/Katalog-warna/Publix Leather Collar Cream Shirt.png' }
+      { name: 'Cream', hex: '#E5DDD0', photo: 'assets/Katalog-warna/Publix Leather Collar Cream Shirt.jpg' }
     ],
     photoFront: 'assets/products/publix-leather-collar-shirt.jpg',
-    photoCollection: 'assets/collections/Publix Leather Collar.png',
-    photoHover: 'assets/collections/Publix Leather Collar.png'
+    photoCollection: 'assets/collections/Publix Leather Collar.jpg',
+    photoHover: 'assets/collections/Publix Leather Collar.jpg'
   }
 ];
 
