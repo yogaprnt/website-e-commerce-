@@ -809,7 +809,7 @@
         productId: 'prod-106',
         title: 'Publix Leather Collar "Shirt"',
         meta: 'M, L, XL • 2 Warna',
-        photo: 'assets/collections/publix leather collar.png',
+        photo: 'assets/collections/Publix Leather Collar.jpg',
         wide: false
       }
     ];
